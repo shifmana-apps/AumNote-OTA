@@ -2,6 +2,25 @@
   "schema": 1,
   "releases": [
     {
+      "version": "663.0.1",
+      "changes": {
+        "ru": [
+          "Список близких стал шире: уменьшены боковые отступы.",
+          "Настройки близких открываются шестерёнкой в том же стиле, что и QR-сканер."
+        ],
+        "en": [
+          "The close-people list is wider with smaller side margins.",
+          "A gear button matching the QR scanner now opens close-people settings."
+        ],
+        "kk": [
+          "Жақындар тізімі кеңейіп, бүйірлік жиектер азайды.",
+          "Жақындар баптаулары QR-сканермен бірдей стильдегі тісті дөңгелек арқылы ашылады."
+        ]
+      },
+      "sourceCommit": "bbd032604237223f4ab8c730fe916e0dffbf5ce8",
+      "publishedAt": "2026-11-30T09:16:45.108229+00:00"
+    },
+    {
       "version": "578.0.1",
       "changes": {
         "ru": [
