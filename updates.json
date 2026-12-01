@@ -2,6 +2,25 @@
   "schema": 1,
   "releases": [
     {
+      "version": "666.0.1",
+      "changes": {
+        "ru": [
+          "Фото в переписке сохраняются на экране при обновлении связи и очереди отправки.",
+          "Ответы сервера без новых сообщений больше не вызывают лишнее обновление списка и прокрутку."
+        ],
+        "en": [
+          "Loaded chat photos stay visible while the connection and send queue refresh.",
+          "Server responses containing only existing messages no longer reset the list or scroll position."
+        ],
+        "kk": [
+          "Байланыс пен жіберу кезегі жаңарғанда чаттағы фотолар экранда сақталады.",
+          "Жаңа хабарламалар жоқ болса, тізім мен айналдыру орны қайта жаңартылмайды."
+        ]
+      },
+      "sourceCommit": "df79920ab2017d1230866da1e061044250d28032",
+      "publishedAt": "2026-12-01T11:58:01.343187+00:00"
+    },
+    {
       "version": "663.0.1",
       "changes": {
         "ru": [
