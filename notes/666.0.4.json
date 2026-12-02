@@ -1,0 +1,16 @@
+{
+  "version": "666.0.4",
+  "changes": {
+    "ru": [
+      "Исправлена стрелка перехода к последним сообщениям: загруженная переписка прокручивается сразу, без ожидания сервера."
+    ],
+    "en": [
+      "Fixed the jump-to-latest arrow: an already loaded conversation scrolls immediately without waiting for the server."
+    ],
+    "kk": [
+      "Соңғы хабарламаларға өту көрсеткісі түзетілді: жүктелген хат алмасу серверді күтпей бірден жылжиды."
+    ]
+  },
+  "sourceCommit": "528ce667095a8dfce51bb6aa8f28e472d5f44759",
+  "publishedAt": "2026-12-02T10:06:28.292762+00:00"
+}
