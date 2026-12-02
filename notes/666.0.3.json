@@ -1,0 +1,22 @@
+{
+  "version": "666.0.3",
+  "changes": {
+    "ru": [
+      "Просмотр фото: увеличение пальцами, сохранение в галерею, пересылка и системное меню «Поделиться».",
+      "Повтор полученных каскадов работает с телефона без ожидания сервера; локальный архив больше не вытесняет старые просмотренные каскады после 64 записей.",
+      "Убраны лишние кнопки каскада, стабилизирован набор недавних эмодзи и исправлен цвет галочек в «Избранном»."
+    ],
+    "en": [
+      "Photos support pinch zoom, saving to gallery, forwarding and system sharing.",
+      "Received cascades replay locally without a server roundtrip; the durable archive no longer evicts old seen cascades after 64 entries.",
+      "Cascade controls are clearer, recent emoji positions stay stable while composing, and saved-message checkmarks use the read color."
+    ],
+    "kk": [
+      "Фотоларды саусақпен үлкейту, галереяға сақтау, қайта жіберу және жүйелік бөлісу қосылды.",
+      "Алынған каскадтар серверді күтпей телефоннан қайталанады; жергілікті мұрағат 64 жазбадан кейін ескі каскадтарды өшірмейді.",
+      "Каскад түймелері ықшамдалды, соңғы эмодзилердің орны тұрақтандырылды және «Таңдаулылардағы» белгілердің түсі түзетілді."
+    ]
+  },
+  "sourceCommit": "835f6681accb6a7a8b98d7f1b921a713ca03d1a8",
+  "publishedAt": "2026-12-02T09:08:52.481777+00:00"
+}
