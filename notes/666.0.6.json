@@ -1,0 +1,25 @@
+{
+  "version": "666.0.6",
+  "changes": {
+    "ru": [
+      "Чат открывается плавно; кнопки и голосовые сообщения сохраняют размеры при подключении.",
+      "Ранние сообщения подгружаются при прокрутке без кнопки «Раньше».",
+      "Длинная история отрисовывается частями с сохранением места чтения.",
+      "Реакции и галочки обновляются для текущего окна сообщений без повторного запроса всего архива."
+    ],
+    "en": [
+      "Chats open smoothly, with stable controls and voice-message frames while connecting.",
+      "Older messages load automatically as you scroll upward.",
+      "Long histories render in measured windows while preserving your reading position.",
+      "Reactions and receipts refresh for the current message window without rereading the entire archive."
+    ],
+    "kk": [
+      "Чат бірқалыпты ашылады; қосылғанда түймелер мен дауыстық хабарламалардың өлшемі өзгермейді.",
+      "Жоғары айналдырғанда бұрынғы хабарламалар автоматты түрде жүктеледі.",
+      "Ұзақ хаттар тарихы оқу орнын сақтай отырып, бөліктермен көрсетіледі.",
+      "Реакциялар мен жеткізу белгілері бүкіл мұрағатты қайта сұрамай, ағымдағы хабарламалар үшін жаңартылады."
+    ]
+  },
+  "sourceCommit": "f38c527069ada4fc26fbf20ab3a6d2c883e4dae8",
+  "publishedAt": "2026-12-02T20:22:17.990560+00:00"
+}
