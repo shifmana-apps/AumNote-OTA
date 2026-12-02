@@ -2,6 +2,34 @@
   "schema": 1,
   "releases": [
     {
+      "version": "666.0.5",
+      "changes": {
+        "ru": [
+          "Устранено пересоздание фото при подтверждении отправки и скачки его рамки при загрузке.",
+          "Общий чат сохраняется после сворачивания и не уводит чтение к новым сообщениям.",
+          "Избранное сохраняет загруженные старые страницы; прогрев чатов обновляется во время ожидания на списке.",
+          "Заряд близких обновляется чаще в активном приложении, а возраст замера остаётся достоверным.",
+          "Исправлено исчезновение голосового плеера при появлении аудиограммы."
+        ],
+        "en": [
+          "Kept sent photos mounted through delivery and stabilized their loading frames.",
+          "Group chat survives backgrounding and keeps your reading position when new messages arrive.",
+          "Saved messages retain older loaded pages; chat previews stay warm while the list is open.",
+          "Peer battery readings refresh more often in the active app and retain their real observation age.",
+          "Fixed the voice player disappearing when waveform data becomes available."
+        ],
+        "kk": [
+          "Жіберу расталғанда фото қайта құрылмайды, жүктелу кезінде оның жақтауы секірмейді.",
+          "Қолданбаны қайта ашқанда топтық чат сақталады, жаңа хабарламалар оқу орнын өзгертпейді.",
+          "Таңдаулылардың жүктелген ескі беттері сақталады; чат тізімі ашық тұрғанда алдын ала жүктеу жаңартылады.",
+          "Белсенді қолданбада жақындардың қуат деректері жиірек жаңарады және өлшемнің нақты уақыты сақталады.",
+          "Аудиотолқын пайда болғанда дауыстық ойнатқыштың жоғалуы түзетілді."
+        ]
+      },
+      "sourceCommit": "fbd619851794ccc6d7f89d3374173bf26d78f484",
+      "publishedAt": "2026-12-02T16:58:00.342784+00:00"
+    },
+    {
       "version": "666.0.4",
       "changes": {
         "ru": [
