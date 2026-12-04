@@ -1,0 +1,25 @@
+{
+  "version": "669.0.4",
+  "changes": {
+    "ru": [
+      "Крестик закрытия Ока расположен рядом с острым уголком глаза и следует за ним при изменении размера.",
+      "Убраны непонятное «Вечернее приглашение» и автоматическое напоминание. «Мой вечер» доступен вручную.",
+      "Убрано лишнее пространство между «Дневниками» и карточками, когда список задач пуст.",
+      "Устранены причины смены временной картинки и сброса камеры при входе в Дерево роста с космосом."
+    ],
+    "en": [
+      "The Eye close control stays beside its sharp outer corner when resized.",
+      "Removed the confusing evening invitation settings and automatic reminder. My evening remains available manually.",
+      "Removed excess space between Diaries and cards when the task list is empty.",
+      "Fixed causes of placeholder changes and premature camera resets when opening Growth and its cosmos."
+    ],
+    "kk": [
+      "Көзді жабу түймесі өлшемі өзгергенде де көздің сүйір бұрышының жанында қалады.",
+      "Түсініксіз кешкі шақыру баптауы мен автоматты еске салу алынды. «Менің кешім» қолмен ашылады.",
+      "Тапсырмалар тізімі бос болғанда күнделіктер мен карточкалар арасындағы артық орын алынды.",
+      "Өсу ағашы мен ғарышқа кіргенде уақытша суреттің ауысуы және камераның ерте қалпына келуі түзетілді."
+    ]
+  },
+  "sourceCommit": "af3027e4d565062e2fd227d89ded8f5048b04c44",
+  "publishedAt": "2026-12-04T18:35:15.863701+00:00"
+}
