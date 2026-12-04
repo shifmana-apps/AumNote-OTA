@@ -1,0 +1,25 @@
+{
+  "version": "669.0.3",
+  "changes": {
+    "ru": [
+      "Око реагирует на эмоции, не меняя размер и положение нижнего пространства.",
+      "Служебные даты и заголовки больше не выделяются как текст.",
+      "Меню раскрывается ровной горизонтальной гармошкой; шапка компактнее, день недели и дата — в одну строку.",
+      "У сегодняшних карточек убран повторяющийся разделитель даты; у прошлых дней даты сохранены."
+    ],
+    "en": [
+      "The Eye reacts to emotions without resizing or shifting its resting sky area.",
+      "Service dates and headings no longer trigger native text selection.",
+      "The menu unfolds in one straight row; the compact header keeps weekday and date on one line.",
+      "Today's cards no longer repeat the date separator; historical days retain their dates."
+    ],
+    "kk": [
+      "Көз эмоцияларға жауап бергенде төменгі кеңістіктің өлшемі мен орны өзгермейді.",
+      "Қызметтік күндер мен тақырыптар енді мәтін ретінде белгіленбейді.",
+      "Мәзір бір түзу қатарға ашылады; ықшам тақырыпта апта күні мен күн бір жолда көрсетіледі.",
+      "Бүгінгі карточкаларда қайталанатын күн бөлгіші алынды; өткен күндердің даталары сақталды."
+    ]
+  },
+  "sourceCommit": "8fa9157663dbe1c3ae9e4db452781ab41e234215",
+  "publishedAt": "2026-12-04T17:17:45.769732+00:00"
+}
