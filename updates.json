@@ -2,6 +2,28 @@
   "schema": 1,
   "releases": [
     {
+      "version": "669.0.1",
+      "changes": {
+        "ru": [
+          "Главная: сворачиваемый космос с увеличенным Оком, звёздами и входом в Дерево роста.",
+          "Аффирмации перенесены в меню Ока; символ практики заменён геометрическим цветком.",
+          "Карточки стали плотнее, дата расположена под названием; возвращён вход «Мой вечер»."
+        ],
+        "en": [
+          "Home has a collapsible sky with a larger Eye, earned stars and access to Growth.",
+          "Affirmations moved into the Eye menu; a geometric flower replaces the practice letter.",
+          "Cards are more opaque, the date sits under the brand, and My Evening is available."
+        ],
+        "kk": [
+          "Басты бетте үлкейтілген Көз, жұлдыздар және Өсуге кіруі бар жиналмалы ғарыш қосылды.",
+          "Аффирмациялар Көз мәзіріне көшіріліп, тәжірибе әрпі геометриялық гүлге ауыстырылды.",
+          "Карточкалар күңгірттеніп, күн атаудың астына қойылды; «Менің кешім» кірісі қолжетімді."
+        ]
+      },
+      "sourceCommit": "6b58799309223ec9a7068b954f65046ce749076c",
+      "publishedAt": "2026-12-04T14:19:30.537560+00:00"
+    },
+    {
       "version": "666.0.7",
       "changes": {
         "ru": [
