@@ -1,0 +1,25 @@
+{
+  "version": "669.0.2",
+  "changes": {
+    "ru": [
+      "В выборе дневника отображаются его обложки.",
+      "Око открывается нажатием на всю область и сохраняет центр при уменьшении; крестик отодвинут и смягчён.",
+      "Дата перенесена под меню, Zefira увеличена; карточкам возвращён мягкий цвет эмоции и небольшая прозрачность.",
+      "Исправлены настройка «Твоего дня», ранний эскиз при входе в зрелый космос и перекрытие инструментов исцеления нижним космосом."
+    ],
+    "en": [
+      "The diary picker displays existing covers.",
+      "Tap anywhere on the Eye to awaken it; smaller sizes keep their centre and the close control sits outside the artwork.",
+      "The date is below the menu, Zefira is larger, and emotion cards have a gentle tint with slight transparency.",
+      "Fix Today configuration, the premature Growth sketch, and the Home sky covering healing tools."
+    ],
+    "kk": [
+      "Күнделік таңдауда мұқабалар көрсетіледі.",
+      "Көзді кез келген жерінен түртіп ашуға болады; кішірейгенде ортасы сақталып, жабу түймесі суреттен алыстатылды.",
+      "Күн мәзірдің астына көшірілді, Zefira үлкейтілді, эмоция карточкаларына жұмсақ түс пен сәл мөлдірлік берілді.",
+      "Күн болжамының баптауы, жетілген ғарышқа кіргендегі ерте нобай және емдеу құралдарын жауып қалған төменгі ғарыш түзетілді."
+    ]
+  },
+  "sourceCommit": "0b7664d8fd1673ec6f569dc5929d67386567d07e",
+  "publishedAt": "2026-12-04T16:00:13.409523+00:00"
+}
