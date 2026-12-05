@@ -1,0 +1,19 @@
+{
+  "version": "675.0.2",
+  "changes": {
+    "ru": [
+      "Верхнее меню раскрывается от бургера налево гармошкой в одну строку.",
+      "«Близкие» находятся в том же ряду; шестерёнка занимает место бургера."
+    ],
+    "en": [
+      "Home tools expand left from the hamburger in a single compact row.",
+      "Close people stays in that row; the settings gear replaces the hamburger."
+    ],
+    "kk": [
+      "Жоғарғы мәзір гамбургер түймесінен солға қарай бір ықшам қатар болып ашылады.",
+      "Жақындар сол қатарда қалады; баптау белгісі гамбургердің орнына шығады."
+    ]
+  },
+  "sourceCommit": "3126f1bafc3c6d897f11866d9f357c4e7d4afdaf",
+  "publishedAt": "2026-12-05T13:20:42.455257+00:00"
+}
