@@ -3,11 +3,11 @@
   "enabled": true,
   "channel": "owner",
   "nativeVersionCode": 675,
-  "version": "675.0.2",
-  "url": "https://raw.githubusercontent.com/shifmana1987-ui/AumNote-OTA/main/bundles/675.0.2.zip",
-  "checksum": "2ea4cb13068b9c5ae06dd57af5c02c8a1b92597be68fc7cd3a6235e0d4f297b06790ea256bfb7e56e05d20d5a0a5a63ce4a6eeb07555ba5f66f9bc895565033dc60f734e60d7ecd3944c4fc598528fec833130856e94b8ccf2d67c3c587c453993ec806a2bcf17282f8c261e56eca64f66c978f5d6c3d4e593c38caca80519a1a812ae727916e39e7237fdfe69690e4200aa2dde08aa09871dc91af0fdc729b4720d7dadd5c4859242d17f4be42ab844126719f50d11d4c927221590e26bcaeea395a7d013b9a0bf9df2b3be0b0d1c51af7dca5514663159bd6317af2f545bc5c4a35b96098123da9446b42e74060a1f281ec255168c5487c298595dd9d19cd2",
-  "sessionKey": "nnJvqP9EgaSVJoCWNSGQ4w==:MBc0gG69XPfF9uJ3KGLVhckl52SfB1Ju8gTOJYkuWyQgQoEF6+3RKdyRmENPxP3DwSXuWf54x77t2+hLWMQiBBv+ol200/l0xBpra18Cx/tpn/9MhPAcERQH6bZoOhfVzGsAS5B+g8ZbNYT79E5qVaGUr8FqmoXq0eMhZfMm9ov5G5wNsFXhE9h2ZvWR9ecrq3WH+hGJG9dqo/poBBVNcUKIwTb+0HLH8eEKQ93d7y2H21eIqcKeqG2ps0O5DHtFwyuK7aRrc1052eFYfhLD2gFsekLf3RDJ0zahyxwuepOJA2tB+DbDuSsFQOcWHXQoW+ngVtllhXgbfS0QGd4t6Q==",
-  "sourceCommit": "3126f1bafc3c6d897f11866d9f357c4e7d4afdaf",
-  "runtimeSourceHash": "fb1519c73d2ffb0801cd8cafb1a3a6d1fef5f8dcdeb02858413c46ba13989de5",
-  "publishedAt": "2026-12-05T13:20:42.455257+00:00"
+  "version": "675.0.3",
+  "url": "https://raw.githubusercontent.com/shifmana1987-ui/AumNote-OTA/main/bundles/675.0.3.zip",
+  "checksum": "625bbfcdd0dd76c3cc2ffc5e3323a4b9475b7749093a18b26c12325547d5474e3304064ea81fb8dab5893134e6e020ceceeca00104ffdc61e3d3463199458d0d5b4828b34cb2a6c2aeae9b8ca8f8c3be6d7a485c15001ca1927304d0183a40ce824d2f0984fce72aa1a1243dd608f852727ed56eb50421b32cfac33127c071d964b4f0eab27f1e0c3bbe30951d07141a4f878507f08b435e7acba71aa1cd513a36bedcbbbe211d5a5b167736b21fdd49614d8a670e15789982efd425afa1d1fdc60a31bc85388c0488d33b4ac21708eb8a1c6fedc5c3bca2f53a4ea8664abf2a2ffbefc70dde65ff8faf6d334d1519980af6c76e29b8a68d23f4f7e655d1835c",
+  "sessionKey": "q/us9FdDrY5mkXz1Y4U+vg==:ebCJZ+817PEUR4JiEG6uihSdkWK0UeM3LscLbY3ie4nNdYhCCaUWAAhOQqpGMNuCvmuBpQiUSL9VcZO6frou8/jWUTqh5hvXGnozjR30CQOhCx0REdrXyD2CLzjO1rcWXySwnmWlPjifkHSNv7qNYFCuW67tZtrP9IeKUDWiGxZWX60PA8kdO/CHcBZyRkz4zKlQyxv41FyWEeuHIwc6LLua6cl+Ip/1OL9oiW6plyCRG6ldQJaRVFoYu2vyo56OhB8VS/Psj/3lvi1ielPlvHFiI/xhF4QeQ4QuX+u5GxkNcKrwNzuJ3ZWqCEEg7kFwasTga11Q03S018k6fm1Oug==",
+  "sourceCommit": "d712cc6c5bf5f44949d9ff0e8f4228fd0d9ada39",
+  "runtimeSourceHash": "f4339818df38e2bbff99477dc79f1128114a72c26b97a948671119e54a40b59a",
+  "publishedAt": "2026-12-05T14:18:36.847669+00:00"
 }
