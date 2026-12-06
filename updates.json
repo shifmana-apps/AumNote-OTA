@@ -2,6 +2,28 @@
   "schema": 1,
   "releases": [
     {
+      "version": "677.0.1",
+      "changes": {
+        "ru": [
+          "Убрана строка «Выполнено сегодня» с главной; сами задачи сохранены.",
+          "Название Zefira выровнено по высоте шапки.",
+          "Дата открывает календарь и показывает число, месяц и короткий день недели."
+        ],
+        "en": [
+          "Removed the Completed today row from Home while preserving the tasks.",
+          "Vertically centered the Zefira name in the header.",
+          "The calendar button shows the day, month and short weekday."
+        ],
+        "kk": [
+          "Басты беттен «Бүгін орындалды» жолы алынды, тапсырмалар сақталды.",
+          "Zefira атауы тақырыптың биіктігі бойынша ортасына тураланды.",
+          "Күнтізбе түймесі күнді, айды және аптаның қысқа күнін көрсетеді."
+        ]
+      },
+      "sourceCommit": "047d0670cbe1b52992ce285da23ede61fa7e5698",
+      "publishedAt": "2026-12-06T09:37:00.227682+00:00"
+    },
+    {
       "version": "675.0.3",
       "changes": {
         "ru": [
