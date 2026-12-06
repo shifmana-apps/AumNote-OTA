@@ -2,6 +2,22 @@
   "schema": 1,
   "releases": [
     {
+      "version": "677.0.2",
+      "changes": {
+        "ru": [
+          "Убрана светлая заплатка под левой кроной Дерева роста."
+        ],
+        "en": [
+          "Removed the bright sky shard below the left side of the Growth Tree canopy."
+        ],
+        "kk": [
+          "Өсу ағашының сол жақ бұтағы астындағы ашық дақ жойылды."
+        ]
+      },
+      "sourceCommit": "dc4496fe8f51a64edf2478170c62783d04650db6",
+      "publishedAt": "2026-12-06T11:22:01.646421+00:00"
+    },
+    {
       "version": "677.0.1",
       "changes": {
         "ru": [
