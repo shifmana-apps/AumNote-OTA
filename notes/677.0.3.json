@@ -1,0 +1,19 @@
+{
+  "version": "677.0.3",
+  "changes": {
+    "ru": [
+      "Постоянная подпись убрана с «Дерева роста». Источники фона доступны в настройках «О приложении».",
+      "Авторство фотографии показывается один раз при первом просмотре панорамы."
+    ],
+    "en": [
+      "Removed the permanent credit from Growth Tree. Background sources are available under About the app in Settings.",
+      "The photograph credit appears once on the first panorama viewing."
+    ],
+    "kk": [
+      "«Өсу ағашы» бетіндегі тұрақты жазу алынды. Фон дереккөздері баптаулардағы «Қолданба туралы» бөлімінде қолжетімді.",
+      "Фотосурет авторы панораманы алғаш қарағанда бір рет көрсетіледі."
+    ]
+  },
+  "sourceCommit": "5a1be4231ecf52b7c091b11761f0d9c54e946ced",
+  "publishedAt": "2026-12-07T04:23:51.491562+00:00"
+}
