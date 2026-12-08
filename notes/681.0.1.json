@@ -1,0 +1,19 @@
+{
+  "version": "681.0.1",
+  "changes": {
+    "ru": [
+      "Космос под лентой плавно светлеет кверху; размеры панели и светлой полоски сохранены.",
+      "Кнопки настроек и добавления близкого стали компактнее и спокойнее."
+    ],
+    "en": [
+      "The sky beneath the feed gradually lightens toward the top; the panel and light strip retain their size.",
+      "Close People settings and add-person buttons are smaller and visually quieter."
+    ],
+    "kk": [
+      "Жазбалар астындағы ғарыш жоғары қарай біртіндеп ашық түске өтеді; панель мен ашық жолақтың өлшемі сақталды.",
+      "Жақындар баптаулары мен адам қосу түймелері ықшам әрі көзге жұмсақ болды."
+    ]
+  },
+  "sourceCommit": "1b8899bde85e0e64ae7e4e029bc2e5794288c500",
+  "publishedAt": "2026-12-08T07:04:18.300628+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "version": "681.0.1",
+  "sourceCommit": "1b8899bde85e0e64ae7e4e029bc2e5794288c500",
+  "nativeVersionCode": 681,
+  "installedApkSha256": "fb0d71e25d1eaf6282a70051f5f156ce6f82c58cf207f4515799b2e7b88a3749",
+  "encryptedBundleSha256": "eb795c899886d2ab749724fd0a3e8c1e76ca37c57a0fb2bf65cf85f47d310738",
+  "encryptedBundleBytes": 93344240,
+  "runtimeFiles": 779,
+  "preparedRunId": 48005328494,
+  "preparedArtifactId": 16142647479,
+  "otaActivationVerified": false
+}
