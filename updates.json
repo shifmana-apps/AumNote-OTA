@@ -2,6 +2,25 @@
   "schema": 1,
   "releases": [
     {
+      "version": "681.0.3",
+      "changes": {
+        "ru": [
+          "Новые плотные обои Зефиры заполняют весь экран и используются во всех фонах приложения.",
+          "Обновлены фоны дневников и чатов, предпросмотры атмосферы и нейтральный портрет; размер рисунков не зависит от высоты экрана."
+        ],
+        "en": [
+          "New dense Zefira wallpaper fills the screen across app backgrounds.",
+          "Updated diary and chat backgrounds, atmosphere previews and the neutral portrait; drawing scale remains stable on tall screens."
+        ],
+        "kk": [
+          "Зефираның жаңа тығыз өрнекті тұсқағаздары қолданбаның барлық фондарында экранды толық толтырады.",
+          "Күнделік пен чат фоны, атмосфера көріністері және бейтарап портрет жаңартылды; өрнек өлшемі экран биіктігіне тәуелді емес."
+        ]
+      },
+      "sourceCommit": "597d99345a839b6612595b99e01c0ce48b8e8344",
+      "publishedAt": "2026-12-08T10:53:36.853247+00:00"
+    },
+    {
       "version": "681.0.2",
       "changes": {
         "ru": [
