@@ -2,6 +2,22 @@
   "schema": 1,
   "releases": [
     {
+      "version": "683.0.4",
+      "changes": {
+        "ru": [
+          "Надпись под Оком повторяет нижний контур с зазором от ресниц; исправлено наложение букв на глаз."
+        ],
+        "en": [
+          "The Eye caption follows the lower silhouette with clearance from the lashes; overlapping lettering is fixed."
+        ],
+        "kk": [
+          "Око астындағы жазу төменгі пішінді кірпіктерден аралық сақтап қайталайды."
+        ]
+      },
+      "sourceCommit": "a1cbffacf0d0fa903f40a3dda69803481ff85bb0",
+      "publishedAt": "2026-12-09T19:22:25.052187+00:00"
+    },
+    {
       "version": "683.0.3",
       "changes": {
         "ru": [
