@@ -2,6 +2,28 @@
   "schema": 1,
   "releases": [
     {
+      "version": "683.0.1",
+      "changes": {
+        "ru": [
+          "Глаз и космический фон плавно скрываются при прокрутке к старым карточкам и возвращаются при обратном движении.",
+          "Мультикнопка и верхняя шапка сохраняют положение; глаз можно вернуть вручную.",
+          "Сохранена защита открытых инструментов, выделения карточек и привычных жестов."
+        ],
+        "en": [
+          "The Eye and cosmic background gently hide while scrolling toward older cards and return on reverse scrolling.",
+          "The creation controls and top bar stay in place; the Eye can also be restored manually.",
+          "Open tools, card selection and existing gestures retain their behavior."
+        ],
+        "kk": [
+          "Ескі карточкаларға қарай жылжытқанда Око мен ғарыш фоны біртіндеп жасырынып, кері жылжытқанда қайта көрінеді.",
+          "Көпфункциялы түйме мен жоғарғы панель орнында қалады; Оконы қолмен де қайтаруға болады.",
+          "Ашық құралдар, карточкаларды таңдау және үйреншікті қимылдар сақталған."
+        ]
+      },
+      "sourceCommit": "84b23361825695085d19ef10d3842e72a4449d1c",
+      "publishedAt": "2026-12-09T13:20:03.737333+00:00"
+    },
+    {
       "version": "681.0.3",
       "changes": {
         "ru": [
