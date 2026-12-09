@@ -2,6 +2,22 @@
   "schema": 1,
   "releases": [
     {
+      "version": "683.0.5",
+      "changes": {
+        "ru": [
+          "Убрана круглая кнопка с глазом при скрытой нижней панели. Панель возвращается движением списка в обратную сторону."
+        ],
+        "en": [
+          "Removed the floating Eye button while the bottom panel is hidden. Reverse scrolling restores the panel."
+        ],
+        "kk": [
+          "Төменгі панель жасырылғанда қалатын Око батырмасы алынды. Тізімді кері айналдыру панельді қайтарады."
+        ]
+      },
+      "sourceCommit": "630a7d21867aac701b02f1c620df09c1569e33a6",
+      "publishedAt": "2026-12-09T20:27:46.820824+00:00"
+    },
+    {
       "version": "683.0.4",
       "changes": {
         "ru": [
