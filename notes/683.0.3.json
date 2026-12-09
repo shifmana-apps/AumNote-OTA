@@ -1,0 +1,25 @@
+{
+  "version": "683.0.3",
+  "changes": {
+    "ru": [
+      "Для Ока оставлено только матовое стекло; варианты фона и переключатель убраны.",
+      "Звёзды стали крупнее, контрастнее и собраны в компактную группу, которая учитывает размер и состояние глаза.",
+      "Сохранены количество звёзд, прогресс и поведение Ока при прокрутке.",
+      "Фраза «Твоё время бесценно» ненадолго появляется по дуге нижнего века; ручка стекла стала чуть заметнее."
+    ],
+    "en": [
+      "The Eye now uses only frosted glass; background alternatives and the selector are removed.",
+      "Larger, clearer stars form a compact constellation that adapts to the Eye size and state.",
+      "Star counts, progress and Eye scrolling behaviour are preserved.",
+      "The brief Eye phrase follows the lower-lid curve; the glass grip is slightly clearer."
+    ],
+    "kk": [
+      "Око үшін тек күңгірт әйнек қалдырылды; басқа фондар мен ауыстырғыш алынды.",
+      "Үлкенірек әрі анық жұлдыздар Око өлшемі мен күйіне сай шағын шоғырға жиналады.",
+      "Жұлдыздар саны, прогресс және айналдыру кезіндегі Око әрекеті сақталды.",
+      "Око сөзі төменгі қабақ доғасымен қысқа уақытқа көрінеді; әйнек тұтқасы анықтау болды."
+    ]
+  },
+  "sourceCommit": "468f69cb8cb752c00218eea3e8e178dac351a022",
+  "publishedAt": "2026-12-09T16:32:41.789656+00:00"
+}
