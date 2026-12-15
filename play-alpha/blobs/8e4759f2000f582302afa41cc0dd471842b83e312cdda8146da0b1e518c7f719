@@ -1,0 +1,18 @@
+/** Decode on demand, retain at most four pictures and fall back on older decoders. */
+export function createArtworkLoader({makeImage=()=>new Image(),limit=4}={}){
+ const cache=new Map();
+ const decode=async src=>{const image=makeImage();image.src=src;await image.decode();return image;};
+ return {
+  load(src){
+   if(cache.has(src)){const existing=cache.get(src);cache.delete(src);cache.set(src,existing);return existing;}
+   const hq=/^assets\/(comic|zodiac)\/.+\.webp$/.test(src)&&!src.endsWith('/google-original.webp');
+   const preferred=hq?src.replace(/\.webp$/,'.avif'):src;
+   const promise=(preferred!==src?decode(preferred).catch(()=>decode(src)):decode(src)).catch(error=>{if(cache.get(src)===promise)cache.delete(src);throw error;});
+   cache.set(src,promise);
+   while(cache.size>limit)cache.delete(cache.keys().next().value);
+   return promise;
+  },
+  clear(){cache.clear();},
+  get size(){return cache.size;},
+ };
+}

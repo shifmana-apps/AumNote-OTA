@@ -1,0 +1,24 @@
+{
+  "canvas": [
+    1024,
+    1536
+  ],
+  "image": "assets/shared/abode-response-wall.webp",
+  "openingPixels": {
+    "left": 99,
+    "top": 237,
+    "width": 454,
+    "height": 681
+  },
+  "openingNormalized": {
+    "left": 0.0966796875,
+    "top": 0.154296875,
+    "width": 0.443359375,
+    "height": 0.443359375
+  },
+  "fit": "contain",
+  "matte": "#29072b",
+  "crop": false,
+  "handsOverlapOpening": false,
+  "composition": "Muse standing presents wall-mounted painting; same selected artwork rendered inside the gold frame; never side-by-side portraits or pasted corner inset."
+}

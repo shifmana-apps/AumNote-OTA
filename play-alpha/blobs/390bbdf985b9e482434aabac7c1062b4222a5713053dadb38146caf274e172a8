@@ -1,0 +1,16 @@
+// Client formatting only; the existing profile validator and engine remain authoritative.
+export function comicBirthPayload(draft,now=new Date()){
+ let date=String(draft.date??'').trim().replace(/\s*[.\/-]\s*|\s+/g,'.').replace(/^(\d{4})\.(\d{1,2})\.(\d{1,2})$/,(_,y,m,d)=>y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0'));
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){
+  const m=/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/.exec(date)||/^(\d{2})(\d{2})(\d{4})$/.exec(date);
+  if(!m)throw Error('birth_date');date=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+ }
+ const epoch=Date.parse(date+'T00:00:00Z');
+ if(!Number.isFinite(epoch)||new Date(epoch).toISOString().slice(0,10)!==date||date<'1900-01-01'||date>[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-'))throw Error('birth_date');
+ let time=String(draft.time??'').trim();if(/^\d{3,4}$/.test(time))time=time.slice(0,-2).padStart(2,'0')+':'+time.slice(-2);
+ if(/^\d[.:]\d{2}$/.test(time))time='0'+time;time=time.replace('.',':');
+ if(time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))throw Error('birth_time');
+ const place=String(draft.place??'').trim();if(!/\p{L}/u.test(place)||place.length>160)throw Error('birth_place');
+ return {birthDate:date,birthTime:time,birthPlace:place,birthTimeZone:String(draft.timezone??'')};
+}
+export function displayBirthDate(iso){return /^\d{4}-\d{2}-\d{2}$/.test(iso??'')?iso.slice(8)+'.'+iso.slice(5,7)+'.'+iso.slice(0,4):iso??'';}

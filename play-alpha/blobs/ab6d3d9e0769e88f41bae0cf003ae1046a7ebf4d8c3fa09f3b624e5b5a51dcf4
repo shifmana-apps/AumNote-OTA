@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "assetSetId": "GW_ROUND_BODIES_V1_2026-09-21",
+  "status": "D5B_LAB_READY_NOT_RUNTIME_WIRED",
+  "purpose": "Ready-made finished celestial-body sprites for the isolated GW-D5B visual slice. No equirectangular reconstruction required.",
+  "homeSkyRule": "WITHOUT_TELESCOPE_WORLD_APPEARS_NO_LARGER_THAN_STAR",
+  "scaleAuthority": {
+    "module": "src/features/growth/cosmos/goal-world-physical-scale.ts",
+    "assetMetrics": "asset-metrics.json",
+    "rule": "Scale by the solid body span, never by the full PNG/JPG canvas or ring envelope."
+  },
+  "accepted": [
+    {
+      "bodyId": "moon",
+      "file": "moon.png",
+      "representation": "fixed canonical near-side Goal World Moon",
+      "transform": "background-isolation-and-downscale-only",
+      "original": "provenance-original/moon.owner-original.png",
+      "geometryNote": "One fixed canonical visual; no calendar/astronomical phase rendering."
+    },
+    {
+      "bodyId": "mercury",
+      "file": "mercury.png"
+    },
+    {
+      "bodyId": "venus",
+      "file": "venus.png"
+    },
+    {
+      "bodyId": "mars",
+      "file": "mars.png"
+    },
+    {
+      "bodyId": "jupiter",
+      "file": "jupiter.png"
+    },
+    {
+      "bodyId": "saturn",
+      "file": "saturn.png",
+      "notes": "Finished Saturn image includes rings; body-scale metric is separate from the ring envelope."
+    },
+    {
+      "bodyId": "uranus",
+      "file": "uranus.png"
+    },
+    {
+      "bodyId": "neptune",
+      "file": "neptune.png"
+    },
+    {
+      "bodyId": "pluto",
+      "file": "pluto.png"
+    },
+    {
+      "bodyId": "ceres",
+      "file": "ceres.png",
+      "transform": "background-isolation-only",
+      "original": "provenance-original/ceres.original.png"
+    },
+    {
+      "bodyId": "eris",
+      "file": "eris.png",
+      "representation": "artistic finished disk"
+    },
+    {
+      "bodyId": "haumea",
+      "file": "haumea.png",
+      "representation": "artistic finished body",
+      "transform": "background-isolation-only",
+      "original": "provenance-original/haumea.original.jpg",
+      "geometryNote": "Preserve elongated silhouette; do not force circular crop."
+    },
+    {
+      "bodyId": "makemake",
+      "file": "makemake.png",
+      "representation": "artistic finished disk"
+    },
+    {
+      "bodyId": "chiron",
+      "file": "chiron.png",
+      "representation": "accepted finished scene cutout",
+      "transform": "automatic background isolation v1",
+      "original": "provenance-original/chiron.original.jpg",
+      "geometryNote": "Preserve solid body and ring system; ring envelope does not define body size.",
+      "review": "OWNER_VISUAL_REVIEW_REQUIRED_BEFORE_RUNTIME"
+    }
+  ],
+  "runtimeWired": false,
+  "visualOwnerCertified": false,
+  "notes": [
+    "No generated/procedural replacement planet art is used by this set.",
+    "Do not enlarge Goal Worlds on ordinary Home Sky beyond star-scale appearance.",
+    "Physical/body-scale differences belong to lab/approach/focus logic, not naked Home Sky.",
+    "True 1:1 scale and readable compressed scale must be explicitly distinguished in UI/tests."
+  ]
+}

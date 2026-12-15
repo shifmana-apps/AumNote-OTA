@@ -1,0 +1,1 @@
+let n=null;function o(t){n=t,typeof window<"u"&&window.dispatchEvent(new Event("aumnote:ai-transport-changed"))}function e(){return n||null}export{o as c,e as g};

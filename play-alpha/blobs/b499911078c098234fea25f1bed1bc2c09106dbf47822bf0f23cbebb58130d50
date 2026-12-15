@@ -1,0 +1,31 @@
+{
+  "version": "r14.3h5f-d2f5-5-distance-backbone-v1",
+  "status": "EXACT_HISTORICAL_10K_HYG_DISTANCE_SUBSET",
+  "source": {
+    "legacyRuntime": "aumnote-real-sky-runtime-v1",
+    "deepPackSourceCount": 119625,
+    "deepPackRawSha256": "d9f69fd86bbf90a4e4d52b4c5c53eacfa6dfc0bfdef85bfd94f095e0bebe4ebd"
+  },
+  "reconciliation": {
+    "matchedRows": 10000,
+    "uniqueDeepSourceRows": 10000,
+    "maxAngularErrorArcsec": 0.03470194651031202,
+    "minimumRunnerUpGapArcsec": 2.115177180903446,
+    "ceilingArcsec": 0.05
+  },
+  "authorityRepair": {
+    "currentPersonalOrderSamePhysicalIdentityAsHistoricalDistanceOrder": 1,
+    "currentPersonalOrderDifferentPhysicalIdentityCount": 9999,
+    "law": "distance follows exact HYG source identity, never autobiographical/personal order"
+  },
+  "binary": {
+    "magic": "AUMD2F55",
+    "version": 1,
+    "sourceCount": 119625,
+    "rowCount": 10000,
+    "strideBytes": 8,
+    "bytes": 80024,
+    "sha256": "fc07dbc2dd8b947a9c0d098780bc8d87b227157685184b197c04ee0c968bed3e"
+  },
+  "scope": "Exact measured distance subset for the 10,000 historical HYG identities only. It does not claim distance for all 119,625 HYG rows. Full HYG distance still requires the exact pinned HYG v4.1 CSV repack."
+}

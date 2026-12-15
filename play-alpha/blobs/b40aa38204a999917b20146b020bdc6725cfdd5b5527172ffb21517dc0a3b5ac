@@ -1,0 +1,9 @@
+# Gaia EDR3 distant sky
+
+Source: The colour of the sky from Gaia's Early Data Release 3, equirectangular Galactic projection (2020-12-03).
+https://www.esa.int/ESA_Multimedia/Images/2020/12/The_colour_of_the_sky_from_Gaia_s_Early_Data_Release_32
+Original image: https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2020/12/the_colour_of_the_sky_from_gaia_s_early_data_release_32/22358131-1-eng-GB/The_colour_of_the_sky_from_Gaia_s_Early_Data_Release_3_pillars.png
+Credit: ESA/Gaia/DPAC; acknowledgement A. Moitinho.
+License: CC BY-SA 3.0 IGO, https://creativecommons.org/licenses/by-sa/3.0/igo/
+
+Changes: lossily re-encoded to WebP, original 2160 × 1080 dimensions and coordinates preserved. Runtime applies bounded smoothing, artistic exposure, tonal remapping and spherical projection. This adapted visual asset remains CC BY-SA 3.0 IGO. It is observational integrated light, not a replacement star catalogue or a simulation of local dust distances.

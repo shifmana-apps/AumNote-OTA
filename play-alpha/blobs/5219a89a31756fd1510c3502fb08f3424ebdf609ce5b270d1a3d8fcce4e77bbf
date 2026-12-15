@@ -1,0 +1,32 @@
+/** Only decorative page transitions. This is never a sonified emotion period. */
+export function createTransitionAudio(audio, onState) {
+  let enabled=false, disposed=false, generation=0, state='off';
+  const publish=next=>{state=next;if(!disposed)onState({enabled,state});};
+  const pause=()=>{try{audio.pause();}catch{/* An unavailable decoder must not block reading. */}};
+  const ready=()=>{if(!disposed)publish(enabled?'ready':'off');};
+  const failed=()=>{if(enabled&&!disposed&&audio.error)publish('blocked');};
+  audio.addEventListener('ended',ready);
+  audio.addEventListener('error',failed);
+  const api={
+    getSnapshot:()=>({enabled,state}),
+    setEnabled(value){if(disposed)return;generation++;enabled=Boolean(value);pause();publish(enabled?'ready':'off');},
+    stop(){if(disposed)return;generation++;pause();publish(enabled?'ready':'off');},
+    async play(src){
+      if(disposed||!enabled)return 'ignored';
+      const current=++generation;
+      pause();audio.src=src;audio.volume=.55;
+      try{audio.currentTime=0;}catch{/* The source may still be loading. */}
+      publish('starting');
+      try{
+        await audio.play();
+        if(disposed||current!==generation||!enabled)return 'ignored';
+        publish('playing');return 'started';
+      }catch{
+        if(disposed||current!==generation||!enabled)return 'ignored';
+        publish('blocked');return 'blocked';
+      }
+    },
+    dispose(){if(disposed)return;generation++;pause();audio.removeEventListener('ended',ready);audio.removeEventListener('error',failed);disposed=true;},
+  };
+  publish('off');return api;
+}

@@ -1,0 +1,25 @@
+{
+  "mode": "auto-device-unless-user-override",
+  "matchOrder": [
+    "saved-user-override",
+    "ordered-device-language-preferences-exact-supported",
+    "ordered-device-language-preferences-base-supported",
+    "en-if-complete-otherwise-current-app-fallback"
+  ],
+  "initialAuthoredCatalogs": [
+    "ru"
+  ],
+  "translationStatus": {
+    "ru": "source-complete",
+    "en": "authored-complete",
+    "kk": "authored-complete",
+    "de": "long-text-test-target-not-authored-in-this-package"
+  },
+  "displayIncompleteLocale": false,
+  "preserveProgressOnLanguageChange": true,
+  "authoredCatalogs": [
+    "ru",
+    "en",
+    "kk"
+  ]
+}

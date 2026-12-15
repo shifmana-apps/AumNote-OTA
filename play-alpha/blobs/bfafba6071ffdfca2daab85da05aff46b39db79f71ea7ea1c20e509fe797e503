@@ -1,0 +1,25 @@
+{
+  "version": "r14.4-gw-d3-d4-local-asset-lock-v1",
+  "createdAt": "2026-09-20T18:03:00Z",
+  "sourceReceipt": "user-supplied GW_D3_D4_REAL_ASSETS.zip",
+  "assets": [
+    {
+      "file": "2k_mars.jpg",
+      "bytes": 750547,
+      "sha256": "2d187f3e77a98eaa8cea5f4cc722f633c122ef170b9e94ace6b5fb6cbc3f8e01",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Solarsystemscope_texture_2k_mars.jpg"
+    },
+    {
+      "file": "2k_saturn.jpg",
+      "bytes": 199916,
+      "sha256": "54a900ca9bf7ab62e70f862852759abdf342e6d6436a95a2fe9ebdb6bcd3bbac",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Solarsystemscope_texture_2k_saturn.jpg"
+    },
+    {
+      "file": "2k_saturn_ring_alpha.png",
+      "bytes": 12119,
+      "sha256": "4b0644b2f3ef259fd0bfaedd9dc52f9e7d9738f65f50363e8c4dd19f650d7334",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Solarsystemscope_texture_2k_saturn_ring_alpha.png"
+    }
+  ]
+}

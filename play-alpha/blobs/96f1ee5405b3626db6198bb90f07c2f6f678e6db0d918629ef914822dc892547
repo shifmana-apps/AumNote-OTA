@@ -1,0 +1,1 @@
+function i(r,n,t){return Math.max(n,Math.min(t,r))}function M(r){const n=i(Number.isFinite(r)?Math.round(r):0,0,1e4),t=i(n/1e4,0,1),e=t,a=.24+t*.76,o=.96+t*.04,s=1.025-t*.025,c=t>=.999?"none":`saturate(${a}) contrast(${o}) brightness(${s})`;return{points:n,colorMaturity:t,artMaturity:e,artSaturation:a,artContrast:o,artBrightness:s,artFilter:c,atmosphereMaturity:t}}export{M as g};

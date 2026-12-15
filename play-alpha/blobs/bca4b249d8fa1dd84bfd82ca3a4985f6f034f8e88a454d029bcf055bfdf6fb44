@@ -1,0 +1,28 @@
+// Custom handlers imported into the generated Workbox SW via
+// VitePWA.workbox.importScripts. Handles taps on scheduled local
+// notifications fired through the Notification Triggers API.
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || "/";
+  event.waitUntil(
+    (async () => {
+      const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const c of all) {
+        if ("focus" in c) {
+          try {
+            await c.focus();
+            if ("navigate" in c) await c.navigate(url).catch(() => {});
+            return;
+          } catch {
+            /* noop */
+          }
+        }
+      }
+      if (self.clients.openWindow) await self.clients.openWindow(url);
+    })(),
+  );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data === "SKIP_WAITING") self.skipWaiting();
+});

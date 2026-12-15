@@ -1,0 +1,28 @@
+// Kill-switch worker at the legacy /service-worker.js path.
+// Older installs registered this URL; the new app SW is /sw.js (emitted by
+// vite-plugin-pwa). On first load after deploy this worker activates,
+// drops its own Workbox-style caches (only ones whose name ends with this
+// registration's scope — safe vs other origins' workers) and unregisters
+// itself so the browser falls through to /sw.js next visit.
+function isOwnWorkboxCache(name) {
+  const isWorkbox = /(^|-)precache-v\d+-|(^|-)runtime-|(^|-)googleAnalytics-|^aumnote-/.test(name);
+  return isWorkbox && (name.endsWith(self.registration.scope) || name.startsWith("aumnote-"));
+}
+
+self.addEventListener("install", () => self.skipWaiting());
+
+self.addEventListener("activate", (event) =>
+  event.waitUntil(
+    (async () => {
+      try {
+        const names = await caches.keys();
+        await Promise.allSettled(names.filter(isOwnWorkboxCache).map((n) => caches.delete(n)));
+        await self.clients.claim();
+        const wins = await self.clients.matchAll({ type: "window" });
+        await Promise.allSettled(wins.map((c) => c.navigate(c.url).catch(() => {})));
+      } finally {
+        await self.registration.unregister();
+      }
+    })(),
+  ),
+);

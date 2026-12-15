@@ -1,0 +1,266 @@
+[
+  {
+    "id": "aries",
+    "image": "assets/zodiac/aries.webp",
+    "guessKey": "zodiac.aries.guess",
+    "answers": [
+      {
+        "id": "1",
+        "answerKey": "zodiac.aries.answer1",
+        "replyKey": "zodiac.aries.reply1"
+      },
+      {
+        "id": "2",
+        "answerKey": "zodiac.aries.answer2",
+        "replyKey": "zodiac.aries.reply2"
+      },
+      {
+        "id": "3",
+        "answerKey": "zodiac.aries.answer3",
+        "replyKey": "zodiac.aries.reply3"
+      }
+    ]
+  },
+  {
+    "id": "taurus",
+    "image": "assets/zodiac/taurus.webp",
+    "guessKey": "zodiac.taurus.guess",
+    "answers": [
+      {
+        "id": "1",
+        "answerKey": "zodiac.taurus.answer1",
+        "replyKey": "zodiac.taurus.reply1"
+      },
+      {
+        "id": "2",
+        "answerKey": "zodiac.taurus.answer2",
+        "replyKey": "zodiac.taurus.reply2"
+      },
+      {
+        "id": "3",
+        "answerKey": "zodiac.taurus.answer3",
+        "replyKey": "zodiac.taurus.reply3"
+      }
+    ]
+  },
+  {
+    "id": "gemini",
+    "image": "assets/zodiac/gemini.webp",
+    "guessKey": "zodiac.gemini.guess",
+    "answers": [
+      {
+        "id": "1",
+        "answerKey": "zodiac.gemini.answer1",
+        "replyKey": "zodiac.gemini.reply1"
+      },
+      {
+        "id": "2",
+        "answerKey": "zodiac.gemini.answer2",
+        "replyKey": "zodiac.gemini.reply2"
+      },
+      {
+        "id": "3",
+        "answerKey": "zodiac.gemini.answer3",
+        "replyKey": "zodiac.gemini.reply3"
+      }
+    ]
+  },
+  {
+    "id": "cancer",
+    "image": "assets/zodiac/cancer.webp",
+    "guessKey": "zodiac.cancer.guess",
+    "answers": [
+      {
+        "id": "1",
+        "answerKey": "zodiac.cancer.answer1",
+        "replyKey": "zodiac.cancer.reply1"
+      },
+      {
+        "id": "2",
+        "answerKey": "zodiac.cancer.answer2",
+        "replyKey": "zodiac.cancer.reply2"
+      },
+      {
+        "id": "3",
+        "answerKey": "zodiac.cancer.answer3",
+        "replyKey": "zodiac.cancer.reply3"
+      }
+    ]
+  },
+  {
+    "id": "leo",
+    "image": "assets/zodiac/leo.webp",
+    "guessKey": "zodiac.leo.guess",
+    "answers": [
+      {
+        "id": "1",
+        "answerKey": "zodiac.leo.answer1",
+        "replyKey": "zodiac.leo.reply1"
+      },
+      {
+        "id": "2",
+        "answerKey": "zodiac.leo.answer2",
+        "replyKey": "zodiac.leo.reply2"
+      },
+      {
+        "id": "3",
+        "answerKey": "zodiac.leo.answer3",
+        "replyKey": "zodiac.leo.reply3"
+      }
+    ]
+  },
+  {
+    "id": "virgo",
+    "image": "assets/zodiac/virgo.webp",
+    "guessKey": "zodiac.virgo.guess",
+    "answers": [
+      {
+        "id": "1",
+        "answerKey": "zodiac.virgo.answer1",
+        "replyKey": "zodiac.virgo.reply1"
+      },
+      {
+        "id": "2",
+        "answerKey": "zodiac.virgo.answer2",
+        "replyKey": "zodiac.virgo.reply2"
+      },
+      {
+        "id": "3",
+        "answerKey": "zodiac.virgo.answer3",
+        "replyKey": "zodiac.virgo.reply3"
+      }
+    ]
+  },
+  {
+    "id": "libra",
+    "image": "assets/zodiac/libra.webp",
+    "guessKey": "zodiac.libra.guess",
+    "answers": [
+      {
+        "id": "1",
+        "answerKey": "zodiac.libra.answer1",
+        "replyKey": "zodiac.libra.reply1"
+      },
+      {
+        "id": "2",
+        "answerKey": "zodiac.libra.answer2",
+        "replyKey": "zodiac.libra.reply2"
+      },
+      {
+        "id": "3",
+        "answerKey": "zodiac.libra.answer3",
+        "replyKey": "zodiac.libra.reply3"
+      }
+    ]
+  },
+  {
+    "id": "scorpio",
+    "image": "assets/zodiac/scorpio.webp",
+    "guessKey": "zodiac.scorpio.guess",
+    "answers": [
+      {
+        "id": "1",
+        "answerKey": "zodiac.scorpio.answer1",
+        "replyKey": "zodiac.scorpio.reply1"
+      },
+      {
+        "id": "2",
+        "answerKey": "zodiac.scorpio.answer2",
+        "replyKey": "zodiac.scorpio.reply2"
+      },
+      {
+        "id": "3",
+        "answerKey": "zodiac.scorpio.answer3",
+        "replyKey": "zodiac.scorpio.reply3"
+      }
+    ]
+  },
+  {
+    "id": "sagittarius",
+    "image": "assets/zodiac/sagittarius.webp",
+    "guessKey": "zodiac.sagittarius.guess",
+    "answers": [
+      {
+        "id": "1",
+        "answerKey": "zodiac.sagittarius.answer1",
+        "replyKey": "zodiac.sagittarius.reply1"
+      },
+      {
+        "id": "2",
+        "answerKey": "zodiac.sagittarius.answer2",
+        "replyKey": "zodiac.sagittarius.reply2"
+      },
+      {
+        "id": "3",
+        "answerKey": "zodiac.sagittarius.answer3",
+        "replyKey": "zodiac.sagittarius.reply3"
+      }
+    ]
+  },
+  {
+    "id": "capricorn",
+    "image": "assets/zodiac/capricorn.webp",
+    "guessKey": "zodiac.capricorn.guess",
+    "answers": [
+      {
+        "id": "1",
+        "answerKey": "zodiac.capricorn.answer1",
+        "replyKey": "zodiac.capricorn.reply1"
+      },
+      {
+        "id": "2",
+        "answerKey": "zodiac.capricorn.answer2",
+        "replyKey": "zodiac.capricorn.reply2"
+      },
+      {
+        "id": "3",
+        "answerKey": "zodiac.capricorn.answer3",
+        "replyKey": "zodiac.capricorn.reply3"
+      }
+    ]
+  },
+  {
+    "id": "aquarius",
+    "image": "assets/zodiac/aquarius.webp",
+    "guessKey": "zodiac.aquarius.guess",
+    "answers": [
+      {
+        "id": "1",
+        "answerKey": "zodiac.aquarius.answer1",
+        "replyKey": "zodiac.aquarius.reply1"
+      },
+      {
+        "id": "2",
+        "answerKey": "zodiac.aquarius.answer2",
+        "replyKey": "zodiac.aquarius.reply2"
+      },
+      {
+        "id": "3",
+        "answerKey": "zodiac.aquarius.answer3",
+        "replyKey": "zodiac.aquarius.reply3"
+      }
+    ]
+  },
+  {
+    "id": "pisces",
+    "image": "assets/zodiac/pisces.webp",
+    "guessKey": "zodiac.pisces.guess",
+    "answers": [
+      {
+        "id": "1",
+        "answerKey": "zodiac.pisces.answer1",
+        "replyKey": "zodiac.pisces.reply1"
+      },
+      {
+        "id": "2",
+        "answerKey": "zodiac.pisces.answer2",
+        "replyKey": "zodiac.pisces.reply2"
+      },
+      {
+        "id": "3",
+        "answerKey": "zodiac.pisces.answer3",
+        "replyKey": "zodiac.pisces.reply3"
+      }
+    ]
+  }
+]

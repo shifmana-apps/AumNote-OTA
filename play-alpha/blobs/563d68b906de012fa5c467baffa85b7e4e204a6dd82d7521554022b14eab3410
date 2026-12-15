@@ -1,0 +1,76 @@
+{
+  "version": "aumnote-growth-night-profile-v1",
+  "phase": "PHASE_75_286_9D",
+  "colourSceneMinStars": 31,
+  "concepts": {
+    "zenithBlack": "stable-world-floor-independent-of-colour-maturity",
+    "colourMaturity": "art-saturation-contrast-brightness-through-10000",
+    "atmosphereMaturity": "subtle-centre-sky-depth-only"
+  },
+  "assets": {
+    "zenithTreeOff": "/growth/real-sky/aumnote-growth-zenith-black-tree-off-v1.png",
+    "zenithTreeOn": "/growth/real-sky/aumnote-growth-zenith-black-tree-on-v1.png",
+    "starHorizonVisibilityMask": "/growth/real-sky/aumnote-growth-star-horizon-visibility-mask-v2.png",
+    "starHorizonVisibilityAlpha": "/growth/real-sky/aumnote-growth-star-horizon-visibility-alpha-v2.png",
+    "atmosphereHorizonMask": "/growth/real-sky/aumnote-growth-horizon-fade-alpha-v1.png"
+  },
+  "starHorizon": {
+    "fadeHeightPx": 112.0,
+    "zeroBandPx": 2.0,
+    "boundaryMinY": 1182,
+    "boundaryMaxY": 1225,
+    "fullyOpaquePixels": 1043203,
+    "softTransitionPixels": 84690,
+    "pixelsOutsideSkyDomain": 0
+  },
+  "zenithStops": [
+    {
+      "y": 0.0,
+      "alpha": 1.0
+    },
+    {
+      "y": 0.055,
+      "alpha": 1.0
+    },
+    {
+      "y": 0.09,
+      "alpha": 0.985
+    },
+    {
+      "y": 0.14,
+      "alpha": 0.94
+    },
+    {
+      "y": 0.2,
+      "alpha": 0.84
+    },
+    {
+      "y": 0.26,
+      "alpha": 0.7
+    },
+    {
+      "y": 0.33,
+      "alpha": 0.5
+    },
+    {
+      "y": 0.4,
+      "alpha": 0.3
+    },
+    {
+      "y": 0.48,
+      "alpha": 0.12
+    },
+    {
+      "y": 0.56,
+      "alpha": 0.025
+    },
+    {
+      "y": 0.6,
+      "alpha": 0.0
+    },
+    {
+      "y": 1.0,
+      "alpha": 0.0
+    }
+  ]
+}

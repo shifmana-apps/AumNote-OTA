@@ -1,0 +1,2 @@
+// The existing 0..16 MOOD_META emoji order; no second scale.
+export const MOOD_EMOJIS=["💀", "😭", "😢", "😩", "😣", "😖", "😞", "😔", "😕", "🙂", "😌", "😊", "😄", "😁", "😃", "🤩", "🥰"];

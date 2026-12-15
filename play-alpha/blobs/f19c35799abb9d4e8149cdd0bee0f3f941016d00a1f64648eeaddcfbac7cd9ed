@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "assetSetId": "GW_ROUND_BODIES_V1_2026-09-21",
+  "purpose": "Pixel geometry required to scale solid bodies correctly even when the sprite includes rings or an elongated silhouette.",
+  "policy": {
+    "solidBodyScaleOnly": true,
+    "ringEnvelopeMustNotInflateBodyScale": true,
+    "homeSkyUsesTheseMetrics": false
+  },
+  "assets": {
+    "moon": {
+      "file": "moon.png",
+      "sourceWidthPx": 1024,
+      "sourceHeightPx": 1024,
+      "bodyScaleSpanPx": 1010,
+      "bodyScaleAxis": "diameter",
+      "notes": "Owner-provided near-side Moon; black background isolated and source downscaled only. Fixed canonical visual; no phase animation."
+    },
+    "mercury": {
+      "file": "mercury.png",
+      "sourceWidthPx": 800,
+      "sourceHeightPx": 800,
+      "bodyScaleSpanPx": 600,
+      "bodyScaleAxis": "diameter"
+    },
+    "venus": {
+      "file": "venus.png",
+      "sourceWidthPx": 800,
+      "sourceHeightPx": 800,
+      "bodyScaleSpanPx": 600,
+      "bodyScaleAxis": "diameter"
+    },
+    "mars": {
+      "file": "mars.png",
+      "sourceWidthPx": 800,
+      "sourceHeightPx": 800,
+      "bodyScaleSpanPx": 600,
+      "bodyScaleAxis": "diameter"
+    },
+    "jupiter": {
+      "file": "jupiter.png",
+      "sourceWidthPx": 800,
+      "sourceHeightPx": 800,
+      "bodyScaleSpanPx": 600,
+      "bodyScaleAxis": "diameter"
+    },
+    "saturn": {
+      "file": "saturn.png",
+      "sourceWidthPx": 800,
+      "sourceHeightPx": 800,
+      "bodyScaleSpanPx": 454,
+      "bodyScaleAxis": "diameter",
+      "ringEnvelopeSpanPx": 780,
+      "notes": "Measured globe span; full PNG extent is dominated by diagonal rings."
+    },
+    "uranus": {
+      "file": "uranus.png",
+      "sourceWidthPx": 800,
+      "sourceHeightPx": 800,
+      "bodyScaleSpanPx": 600,
+      "bodyScaleAxis": "diameter"
+    },
+    "neptune": {
+      "file": "neptune.png",
+      "sourceWidthPx": 800,
+      "sourceHeightPx": 800,
+      "bodyScaleSpanPx": 600,
+      "bodyScaleAxis": "diameter"
+    },
+    "pluto": {
+      "file": "pluto.png",
+      "sourceWidthPx": 632,
+      "sourceHeightPx": 632,
+      "bodyScaleSpanPx": 631,
+      "bodyScaleAxis": "diameter"
+    },
+    "ceres": {
+      "file": "ceres.png",
+      "sourceWidthPx": 732,
+      "sourceHeightPx": 697,
+      "bodyScaleSpanPx": 724,
+      "bodyScaleAxis": "diameter",
+      "notes": "Background isolated from original source scene; original preserved in provenance-original/."
+    },
+    "eris": {
+      "file": "eris.png",
+      "sourceWidthPx": 1989,
+      "sourceHeightPx": 1989,
+      "bodyScaleSpanPx": 1988,
+      "bodyScaleAxis": "diameter"
+    },
+    "makemake": {
+      "file": "makemake.png",
+      "sourceWidthPx": 1108,
+      "sourceHeightPx": 1108,
+      "bodyScaleSpanPx": 1107,
+      "bodyScaleAxis": "diameter"
+    },
+    "haumea": {
+      "file": "haumea.png",
+      "sourceWidthPx": 531,
+      "sourceHeightPx": 639,
+      "bodyScaleSpanPx": 664.56,
+      "bodyScaleAxis": "major-axis",
+      "notes": "Rotated minimum-area major axis; preserves elongated silhouette. Background isolated; original preserved."
+    },
+    "chiron": {
+      "file": "chiron.png",
+      "sourceWidthPx": 1249,
+      "sourceHeightPx": 380,
+      "bodyScaleSpanPx": 360,
+      "bodyScaleAxis": "equivalent-diameter",
+      "ringEnvelopeSpanPx": 1193,
+      "notes": "Automatic transparent cutout v1 from accepted scene; body and ring system retained; original preserved."
+    }
+  }
+}

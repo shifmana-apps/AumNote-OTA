@@ -1,0 +1,237 @@
+(function () {
+  "use strict";
+
+  // Recovery only. The route owns maturity, first-frame visibility and rewards.
+  // Never overlay another scene, read canvas pixels or reload at a star count.
+  var PHASE = "75_341_android_runtime_guard";
+  var GROWTH_ASSET_RE = /\/growth\/(?:real-sky\/|tree-(?:zero-sketch|final-master)\.)/i;
+  var MAX_FETCH_RETRIES = 1;
+  var MAX_IMAGE_RETRIES = 1;
+  var scanQueued = false;
+  var observerActive = false;
+
+  function log(event, detail) {
+    try {
+      console.info("[Zefira phase341 guard]", event, detail || "");
+    } catch (_) {}
+  }
+
+  function isGrowthRoute() {
+    try {
+      return /(?:^|\/)growth(?:\/|$)/.test(window.location.pathname || "");
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function sleep(ms) {
+    return new Promise(function (resolve) {
+      window.setTimeout(resolve, ms);
+    });
+  }
+
+  function normalizeUrl(value) {
+    try {
+      if (typeof value === "string") return new URL(value, window.location.href).href;
+      if (value && typeof value.url === "string") return new URL(value.url, window.location.href).href;
+    } catch (_) {}
+    return "";
+  }
+
+  function shouldRetryResponse(response, url) {
+    if (!GROWTH_ASSET_RE.test(url)) return false;
+    if (!response) return true;
+    return response.status === 408 || response.status === 429 || response.status >= 500;
+  }
+
+  function installFetchRetry() {
+    if (typeof window.fetch !== "function" || window.fetch.__aumnotePhase341Guard) return;
+    var nativeFetch = window.fetch.bind(window);
+    var guardedFetch = function (input, init) {
+      var url = normalizeUrl(input);
+      return nativeFetch(input, init).then(function (response) {
+        if (!shouldRetryResponse(response, url)) return response;
+        return sleep(160).then(function () {
+          var retryInit = Object.assign({}, init || {}, { cache: "reload" });
+          return nativeFetch(input, retryInit);
+        });
+      }).catch(function (error) {
+        if (!GROWTH_ASSET_RE.test(url) || MAX_FETCH_RETRIES < 1) throw error;
+        return sleep(160).then(function () {
+          var retryInit = Object.assign({}, init || {}, { cache: "reload" });
+          return nativeFetch(input, retryInit);
+        });
+      });
+    };
+    guardedFetch.__aumnotePhase341Guard = true;
+    window.fetch = guardedFetch;
+  }
+
+  function appendRetryToken(src, attempt) {
+    try {
+      var url = new URL(src, window.location.href);
+      url.searchParams.set("aumnote_retry", PHASE + "_" + attempt);
+      return url.href;
+    } catch (_) {
+      return src;
+    }
+  }
+
+  function installImageRetry() {
+    document.addEventListener("error", function (event) {
+      var target = event.target;
+      if (!(target instanceof HTMLImageElement)) return;
+      var src = target.currentSrc || target.src || "";
+      if (!GROWTH_ASSET_RE.test(src)) return;
+      var attempts = Number(target.getAttribute("data-aumnote-phase341-retry") || "0");
+      if (attempts >= MAX_IMAGE_RETRIES) return;
+      target.setAttribute("data-aumnote-phase341-retry", String(attempts + 1));
+      window.setTimeout(function () {
+        target.src = appendRetryToken(src, attempts + 1);
+      }, 180);
+    }, true);
+  }
+
+  function disableInvisibleInputLocks(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var candidates = scope.querySelectorAll("[data-aumnote-keep-scroll-lock='true'][aria-hidden='true']");
+    for (var i = 0; i < candidates.length; i += 1) {
+      var node = candidates[i];
+      if (!(node instanceof HTMLElement)) continue;
+      if (node.childElementCount !== 0) continue;
+      var className = typeof node.className === "string" ? node.className : "";
+      if (className.indexOf("z-[65]") === -1 && className.indexOf("touch-none") === -1) continue;
+      node.style.pointerEvents = "none";
+      node.style.touchAction = "auto";
+      node.setAttribute("data-aumnote-phase341-unlocked", "true");
+    }
+  }
+
+  function findGrowthCanvas() {
+    if (!isGrowthRoute()) return null;
+    var canvases = Array.prototype.slice.call(document.querySelectorAll("canvas"));
+    var best = null;
+    var bestArea = 0;
+    canvases.forEach(function (canvas) {
+      if (canvas.getAttribute("data-aumnote-growth-scintillation-overlay") === "true") return;
+      var rect = canvas.getBoundingClientRect();
+      var area = Math.max(0, rect.width) * Math.max(0, rect.height);
+      if (area > bestArea && rect.width >= 240 && rect.height >= 360) {
+        best = canvas;
+        bestArea = area;
+      }
+    });
+    return best;
+  }
+
+  function attachCanvasRecovery(canvas) {
+    if (!canvas || canvas.getAttribute("data-aumnote-phase341-recovery") === "true") return;
+    canvas.setAttribute("data-aumnote-phase341-recovery", "true");
+    canvas.addEventListener("contextlost", function () {
+      window.setTimeout(function () {
+        window.dispatchEvent(new Event("resize"));
+      }, 80);
+    });
+    canvas.addEventListener("contextrestored", function () {
+      window.dispatchEvent(new Event("resize"));
+      queueScan();
+    });
+  }
+
+  function scan(root) {
+    scanQueued = false;
+    if (!isGrowthRoute()) return;
+    disableInvisibleInputLocks(root || document);
+    var canvas = findGrowthCanvas();
+    if (canvas) {
+      attachCanvasRecovery(canvas);
+    }
+  }
+
+  function queueScan(root) {
+    if (!isGrowthRoute() || scanQueued) return;
+    scanQueued = true;
+    window.requestAnimationFrame(function () { scan(root || document); });
+  }
+
+  window.__AUMNOTE_PHASE341_RUNTIME_GUARD__ = { phase: PHASE, installedAt: Date.now() };
+  installFetchRetry();
+  installImageRetry();
+
+  var observer = new MutationObserver(function (mutations) {
+    if (!isGrowthRoute()) return;
+    for (var i = 0; i < mutations.length; i += 1) {
+      if (mutations[i].addedNodes && mutations[i].addedNodes.length) {
+        queueScan(document);
+        return;
+      }
+    }
+  });
+
+  function stopGrowthObservation() {
+    if (observerActive) {
+      observer.disconnect();
+      observerActive = false;
+    }
+    scanQueued = false;
+  }
+
+  function syncGrowthObservation() {
+    if (!isGrowthRoute()) {
+      stopGrowthObservation();
+      return;
+    }
+    if (!observerActive) {
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+      observerActive = true;
+    }
+    queueScan(document);
+  }
+
+  function installHistoryRouteHooks() {
+    ["pushState", "replaceState"].forEach(function (method) {
+      var original = window.history && window.history[method];
+      if (typeof original !== "function" || original.__aumnotePhase441Guard) return;
+      var wrapped = function () {
+        var result = original.apply(this, arguments);
+        window.setTimeout(syncGrowthObservation, 0);
+        return result;
+      };
+      wrapped.__aumnotePhase441Guard = true;
+      window.history[method] = wrapped;
+    });
+  }
+
+  function start() {
+    installHistoryRouteHooks();
+    window.addEventListener("popstate", syncGrowthObservation);
+    window.addEventListener("hashchange", syncGrowthObservation);
+    window.addEventListener("pageshow", function () {
+      if (isGrowthRoute()) window.dispatchEvent(new Event("resize"));
+      syncGrowthObservation();
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && isGrowthRoute()) {
+        window.dispatchEvent(new Event("resize"));
+        queueScan(document);
+      }
+    });
+    window.addEventListener("aumnote-my-growth-traces-changed", function () {
+      if (!isGrowthRoute()) return;
+      queueScan(document);
+    });
+    window.addEventListener("storage", function (event) {
+      if (!isGrowthRoute()) return;
+      if (!event || !event.key || event.key.indexOf("aumnote.my_growth") !== 0) return;
+      queueScan(document);
+    });
+    syncGrowthObservation();
+    log("installed", { phase: PHASE, routeScoped: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();

@@ -1,0 +1,33 @@
+import {mountComicReader} from './reader.mjs';
+const root=document.querySelector('#comic'),channel='sefira-comic-v2';
+const load=async file=>{const response=await fetch(file);if(!response.ok)throw Error('comic_resource_missing');return response.json();};
+const ERRORS={ru:'Не удалось открыть комикс. Попробуй ещё раз.',en:'Could not open the comic. Please try again.',kk:'Комиксті ашу мүмкін болмады. Қайта байқап көр.'};
+let reader,requestId=0,generation=0;const requests=new Map();
+// Human interaction outlives service calls: Google already permits five minutes.
+const actionTimeout=action=>action==='googleSignIn'?330000:['saveBirthData','appendToExistingEmotionCard'].includes(action)?1800000:30000;
+const post=(kind,extra={})=>{if(window.parent!==window)window.parent.postMessage({channel,kind,...extra},window.location.origin);};
+async function start(message){
+ const attempt=++generation,language=message.language??'ru';
+ if(!['ru','en','kk'].includes(language))throw Error('unsupported_comic_language');
+ // Only completed catalogs may be selected. Missing locales are explicit errors.
+ let scenes,zodiac,abodes,catalog;
+ try{[scenes,zodiac,abodes,catalog]=await Promise.all(['content/scenes.json','content/zodiac.json','content/abodes.json',`locales/${language}.json`].map(load));}
+ catch(error){if(attempt!==generation)return;throw error;}
+ if(attempt!==generation||reader)return;
+ reader=mountComicReader(root,{scenes,zodiac,abodes,catalog,language,state:message.state??{},replay:message.replay===true,onProgress:state=>post('progress',{state}),onAction:(action,payload,state)=>new Promise((resolve,reject)=>{
+  const id=++requestId,timer=setTimeout(()=>{requests.delete(id);reject(Error('comic_action_timeout'));},actionTimeout(action));requests.set(id,{resolve,reject,timer});post('action',{id,action,payload,state});
+ }),onOpenApplication:state=>post('finish',{state}),onClose:()=>post('review-close')});
+ document.documentElement.lang=language;document.title='Zefira · '+catalog['a11y.introduction'];post('presented');
+}
+window.addEventListener('message',event=>{
+ if(event.source!==window.parent||event.origin!==window.location.origin||event.data?.channel!==channel)return;
+ const message=event.data;
+ if(message.kind==='restore'&&!reader)void start(message).catch(()=>{root.textContent=ERRORS[message.language]??ERRORS.ru;post('load-failed');});
+ if(message.kind==='action-result'){
+  const pending=requests.get(message.id);if(!pending)return;clearTimeout(pending.timer);requests.delete(message.id);pending.resolve(message.result);
+ }
+ if(message.kind==='back'&&reader)reader.handleBack();
+ if(message.kind==='update'&&reader)reader.update(message.state);
+ if(message.kind==='stop'){generation++;reader?.dispose();reader=null;for(const pending of requests.values()){clearTimeout(pending.timer);pending.reject(Error('comic_stopped'));}requests.clear();}
+});
+ post('ready');

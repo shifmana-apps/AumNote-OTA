@@ -1,0 +1,129 @@
+[
+    {
+        "id": "moon",
+        "file": "moon.owner-original.png",
+        "bytes": 294594,
+        "sha256": "c3d7a9241d6ba80b2ed265829b8807800c46b085702ea19cae8b81fb709a7813",
+        "source": "Owner-provided binary in project chat; filename/source family documented as NASA SVS/LRO-derived moon_nearside_1024.png",
+        "license": "NASA-derived source family; exact uploaded bytes preserved for provenance",
+        "url": "https://svs.gsfc.nasa.gov/4720/",
+        "processing": "production moon.png: black-background isolation + 1536→1024 Lanczos downscale only; lunar color/detail unchanged"
+    },
+    {
+        "id": "mercury",
+        "file": "mercury.png",
+        "bytes": 305233,
+        "sha256": "d3095e1316b8f6766551ce1878ea209bd22d39c303e3b66cbfc742e56b3b5a00",
+        "source": "Space Facts / NASA",
+        "license": "NASA credit via Space Facts",
+        "url": "https://space-facts.com/wp-content/uploads/mercury-transparent.png"
+    },
+    {
+        "id": "venus",
+        "file": "venus.png",
+        "bytes": 208708,
+        "sha256": "bf303015ba8ef665386a6830dda929cc908c39cc4cb480cb60916ca2ff3865ce",
+        "source": "Space Facts / NASA",
+        "license": "NASA credit via Space Facts",
+        "url": "https://space-facts.com/wp-content/uploads/venus-transparent.png"
+    },
+    {
+        "id": "mars",
+        "file": "mars.png",
+        "bytes": 359656,
+        "sha256": "2247c7404c290c6975fe7c01bf1b7057b984b2d70b267c2f7d63f4585d67158d",
+        "source": "Space Facts / NASA",
+        "license": "NASA credit via Space Facts",
+        "url": "https://space-facts.com/wp-content/uploads/mars-transparent.png"
+    },
+    {
+        "id": "jupiter",
+        "file": "jupiter.png",
+        "bytes": 380587,
+        "sha256": "405cb9993c0cde010c3901eb5fc0b130ce33bc8501ffef77672263251ba8cbdf",
+        "source": "Space Facts / NASA",
+        "license": "NASA credit via Space Facts",
+        "url": "https://space-facts.com/wp-content/uploads/jupiter-transparent.png"
+    },
+    {
+        "id": "saturn",
+        "file": "saturn.png",
+        "bytes": 294474,
+        "sha256": "896e7a0b3b74bace38c5149c560d384fd01309e5399848b3f34e93e7c83b537c",
+        "source": "Space Facts / NASA",
+        "license": "NASA credit via Space Facts",
+        "url": "https://space-facts.com/wp-content/uploads/saturn-transparent.png"
+    },
+    {
+        "id": "uranus",
+        "file": "uranus.png",
+        "bytes": 152361,
+        "sha256": "6df941f1c7d7a2ba468bfdfd2071846bbced96469699b35a201a3fd92870ccb1",
+        "source": "Space Facts / NASA",
+        "license": "NASA credit via Space Facts",
+        "url": "https://space-facts.com/wp-content/uploads/uranus-transparent.png"
+    },
+    {
+        "id": "neptune",
+        "file": "neptune.png",
+        "bytes": 514544,
+        "sha256": "73eeefcc9ede1fdd5e056a73ae540e79b0cffc21a6a78f27d419f15e297e5e03",
+        "source": "Space Facts / NASA",
+        "license": "NASA credit via Space Facts",
+        "url": "https://space-facts.com/wp-content/uploads/neptune-transparent.png"
+    },
+    {
+        "id": "pluto",
+        "file": "pluto.png",
+        "bytes": 472683,
+        "sha256": "b2ddfff171ad700348571b530a556631566c40ad90e480c4683495d87e907a51",
+        "source": "NASA/JHUAPL/SwRI via Wikimedia Commons",
+        "license": "Public domain (NASA)",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Pluto-transparent.png"
+    },
+    {
+        "id": "ceres",
+        "file": "ceres.png",
+        "bytes": 986025,
+        "sha256": "fa2aa19711cd62a027b5848883e100650cb8de30cd9bb235eed0689a9b84f217",
+        "source": "NASA Dawn / Emily Lakdawalla via Wikimedia Commons",
+        "license": "Public domain (NASA)",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Ceresglobalcolor.png"
+    },
+    {
+        "id": "eris",
+        "file": "eris.png",
+        "bytes": 6438149,
+        "sha256": "fd694a458d1f7cd360b8e2f93e3732a4922cc70c76b6dfc86cd9bb77e8770cf9",
+        "source": "ESO/L. Calcada + Nick Risinger via Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Eris-transparent.png"
+    },
+    {
+        "id": "makemake",
+        "file": "makemake.png",
+        "bytes": 1202655,
+        "sha256": "c1266b0296c34c569988c61af0457babd19acce15ea27eeb20a52226a69acb64",
+        "source": "IAU / M. Kornmesser (ESA/Hubble) via Wikimedia Commons",
+        "license": "CC BY-SA 3.0 / CC BY 4.0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Makemake-transparent.png"
+    },
+    {
+        "id": "haumea",
+        "file": "haumea.jpg",
+        "bytes": 71056,
+        "sha256": "74368e00938c5d78790fce9f0721b3d536400277b3aaa5524c09ba3f36d7d573",
+        "source": "Jin Zan / Celestia via Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Haumea%2C_Celestia_%28cropped%29.jpg"
+    },
+    {
+        "id": "chiron",
+        "file": "chiron.jpg",
+        "bytes": 41740,
+        "sha256": "e947234d71d0fb0f7c9b85809f8ec309313b8e07a49817ae042ed4e020deeec3",
+        "source": "Celestia Team via Wikimedia Commons",
+        "license": "GPL v2 or later",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Chiron_in_Celestia.jpg"
+    }
+]

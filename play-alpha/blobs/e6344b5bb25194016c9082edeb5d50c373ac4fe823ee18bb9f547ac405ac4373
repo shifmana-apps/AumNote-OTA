@@ -1,0 +1,376 @@
+/** Scene copy shares the same 19-step route across supported introduction languages. */
+const SCENE_COPY={
+  "ru": [
+    [
+      "Встреча",
+      "Я Муза. Рада знакомству.",
+      "Напиши, как тебя зовут.",
+      "welcome"
+    ],
+    [
+      "Личный космос",
+      "Исцелённые эмоции становятся звёздами.",
+      "Так Zefira помогает замечать, с чем ты уже справился. Покажу одну историю — от первой записи до её звезды.",
+      "star"
+    ],
+    [
+      "Пример истории",
+      "Можно просто рассказать.",
+      "Перед важным разговором в эмоциональной карточке появились эти слова. Их можно набрать или надиктовать — и сохранить, чтобы вернуться к ним позже.",
+      "voice",
+      [
+        "Мне страшно начать этот разговор.",
+        "Но я хочу сказать то, что для меня важно."
+      ]
+    ],
+    [
+      "Образ переживания",
+      "У этого переживания теперь есть образ.",
+      "Для этой эмоциональной карточки выбран мост и открытая дверь. Они напоминают о разговоре, на который было непросто решиться. По образу будет легче узнать свою историю.",
+      "cover"
+    ],
+    [
+      "Быстрая помощь",
+      "Когда нужна поддержка прямо сейчас.",
+      "Когда трудно собраться с мыслями, через Око можно открыть быструю помощь и начать короткую практику. Это возможность остановиться и уделить внимание себе.",
+      "eye"
+    ],
+    [
+      "Практики",
+      "Найди подходящий тебе способ.",
+      "Дыхание, скан тела и фокусировка внимания — разные практики для тех моментов, когда хочется побыть с собой.",
+      "breath"
+    ],
+    [
+      "Собственная запись",
+      "Практики могут звучать твоим голосом.",
+      "Мантры, молитвы, аффирмации и собственная запись с музыкой или фоновыми звуками. Ты выбираешь близкое тебе звучание.",
+      "practice"
+    ],
+    [
+      "Возвращаемся к истории",
+      "Разговор состоялся.",
+      "Zefira сохранил ту эмоциональную карточку. Теперь можно вернуться к прежним словам и заметить перемену: «Мне удалось сказать важное. Теперь мне легче вспоминать этот разговор».",
+      "return"
+    ],
+    [
+      "Личный космос",
+      "У этой звезды теперь есть история.",
+      "Исцелённое переживание становится звездой в твоём космосе. К нему можно вернуться и увидеть то, что ты прошёл.",
+      "star-story"
+    ],
+    [
+      "Первая обитель",
+      "Какой мир тебе ближе?",
+      "Полистай картины и выбери ту, в которой узнаёшь своё внутреннее состояние.",
+      "gallery"
+    ],
+    [
+      "Отклик Музы",
+      "",
+      "",
+      "reaction"
+    ],
+    [
+      "Музыка истории",
+      "У твоей истории есть звучание.",
+      "Выбери период — и сонификатор превратит историю эмоций в мелодию калимбы. Можно услышать пройденное по-новому.",
+      "sonifier",
+      [
+        "Неделя эмоций · 7 дней",
+        "Калимба · История в звуке"
+      ]
+    ],
+    [
+      "Личное пространство",
+      "Некоторые записи — только для тебя.",
+      "Их можно скрыть и защитить PIN-кодом. У личного остаётся своё закрытое пространство.",
+      "privacy"
+    ],
+    [
+      "Цели и космос",
+      "У твоих целей появляется свой мир.",
+      "Продвижение к целям связано с планетами в твоём космосе. Так конкретные действия складываются в видимый путь.",
+      "goals"
+    ],
+    [
+      "Личное знакомство",
+      "Попробую угадать одну твою мечту.",
+      "Начнём с даты рождения и твоего знака. А ты сможешь сказать, удалось ли мне попасть в точку.",
+      "birth"
+    ],
+    [
+      "Личное знакомство",
+      "А если впереди — приключение?",
+      "Стрелец? Дай угадаю: тебя сильнее утомляет не дорога, а мысль, что впереди ничего нового.",
+      "astro"
+    ],
+    [
+      "Аккаунт",
+      "Подключи свой аккаунт Google.",
+      "Он поможет связать тебя с близкими в Zefira, чтобы обмениваться эмоциями, посланиями и задачами.",
+      "google"
+    ],
+    [
+      "Близкие",
+      "Есть люди, которым хочется сказать: «Я рядом».",
+      "До трёх близких — чтобы делиться эмоциями, посланиями и задачами. Пригласи их в Zefira, и у вас появится ещё один способ быть рядом.",
+      "sharing"
+    ],
+    [
+      "Твой мир",
+      "Вот с какого мира начнётся твоя история.",
+      "Ты уже выбрал свою первую обитель. Теперь можно войти в Zefira и начать наполнять этот мир своей жизнью.",
+      "final"
+    ]
+  ],
+  "en": [
+    [
+      "Meeting",
+      "I’m Muse. It’s lovely to meet you.",
+      "Tell me your name.",
+      "welcome"
+    ],
+    [
+      "Your cosmos",
+      "Emotions you’ve worked through become stars.",
+      "Zefira helps you notice what you’ve already overcome. Let me show you one story, from its first entry to its star.",
+      "star"
+    ],
+    [
+      "A story",
+      "You can simply tell your story.",
+      "Before an important conversation, these words appeared in an emotion card. You can type or dictate them, then save them to return to later.",
+      "voice",
+      [
+        "I’m afraid to start this conversation.",
+        "But I want to say what matters to me."
+      ]
+    ],
+    [
+      "An image for a feeling",
+      "This feeling now has an image.",
+      "A bridge and an open door were chosen for this emotion card. They recall a conversation that took courage to begin. The image will make this story easier to recognise.",
+      "cover"
+    ],
+    [
+      "Quick help",
+      "Support when you need it now.",
+      "When it’s hard to gather your thoughts, open quick help through the Eye and begin a short practice. A chance to pause and give yourself some attention.",
+      "eye"
+    ],
+    [
+      "Practices",
+      "Find a way that feels right for you.",
+      "Breathing, a body scan and focusing your attention offer different ways to spend a little time with yourself.",
+      "breath"
+    ],
+    [
+      "Your own recording",
+      "Your practices can use your voice.",
+      "Mantras, prayers, affirmations or your own recording with music or background sounds. Choose the sound that feels close to you.",
+      "practice"
+    ],
+    [
+      "Back to the story",
+      "The conversation happened.",
+      "Zefira kept that emotion card. Now you can return to your earlier words and notice the change: “I managed to say what mattered. It feels easier to think about that conversation now.”",
+      "return"
+    ],
+    [
+      "Your cosmos",
+      "This star now has a story.",
+      "An emotion you’ve worked through becomes a star in your cosmos. You can return to it and see the path you’ve travelled.",
+      "star-story"
+    ],
+    [
+      "Your first abode",
+      "Which world feels close to you?",
+      "Browse the pictures and choose the one that reflects how you feel inside.",
+      "gallery"
+    ],
+    [
+      "Muse’s response",
+      "",
+      "",
+      "reaction"
+    ],
+    [
+      "A story in sound",
+      "Your story has a sound of its own.",
+      "Choose a period and the sonifier turns your emotional history into a kalimba melody. Hear your journey in a new way.",
+      "sonifier",
+      [
+        "A week of emotions · 7 days",
+        "Kalimba · A story in sound"
+      ]
+    ],
+    [
+      "Your private space",
+      "Some entries are just for you.",
+      "You can hide them and protect them with a PIN. Personal things can have a private space of their own.",
+      "privacy"
+    ],
+    [
+      "Goals and cosmos",
+      "Your goals gain a world of their own.",
+      "Progress towards your goals connects with planets in your cosmos. Individual actions become a path you can see.",
+      "goals"
+    ],
+    [
+      "Getting to know you",
+      "Let me try to guess one of your dreams.",
+      "Let’s start with your date of birth and your zodiac sign. Then you can tell me whether I got it right.",
+      "birth"
+    ],
+    [
+      "Getting to know you",
+      "What if there’s an adventure ahead?",
+      "Sagittarius? Let me guess: it isn’t the journey that wears you out, but the thought that there’s nothing new ahead.",
+      "astro"
+    ],
+    [
+      "Account",
+      "Connect your Google account.",
+      "It helps connect you with your close people in Zefira, so you can share emotions, messages and tasks.",
+      "google"
+    ],
+    [
+      "Close people",
+      "Some people make you want to say: “I’m here.”",
+      "Up to three close people to share emotions, messages and tasks with. Invite them to Zefira for one more way to be there for each other.",
+      "sharing"
+    ],
+    [
+      "Your world",
+      "This is where your story begins.",
+      "You’ve chosen your first abode. Now you can open Zefira and begin filling this world with your life.",
+      "final"
+    ]
+  ],
+  "kk": [
+    [
+      "Танысу",
+      "Мен — Муза. Танысқаныма қуаныштымын.",
+      "Атыңды жаз.",
+      "welcome"
+    ],
+    [
+      "Өз ғарышың",
+      "Шипа тапқан сезімдер жұлдызға айналады.",
+      "Zefira еңсерген қиындықтарыңды байқауға көмектеседі. Алғашқы жазбадан жұлдызға дейінгі бір оқиғаны көрсетейін.",
+      "star"
+    ],
+    [
+      "Бір оқиға",
+      "Жай ғана айтып бере аласың.",
+      "Маңызды әңгіме алдында сезім карточкасына мына сөздер жазылды. Оларды теріп не дауыспен айтып, кейін қайта оралу үшін сақтауға болады.",
+      "voice",
+      [
+        "Бұл әңгімені бастауға қорқамын.",
+        "Бірақ мен үшін маңызды нәрсені айтқым келеді."
+      ]
+    ],
+    [
+      "Сезім бейнесі",
+      "Бұл сезімнің енді өз бейнесі бар.",
+      "Осы сезім карточкасына көпір мен ашық есік таңдалды. Олар бастауға батылдық керек болған әңгімені еске салады. Бейнесі арқылы бұл оқиғаны тану оңайырақ болады.",
+      "cover"
+    ],
+    [
+      "Жедел көмек",
+      "Дәл қазір қолдау қажет болса.",
+      "Ойыңды жинақтау қиын болғанда, Көз арқылы жедел көмекті ашып, қысқа жаттығуды бастай аласың. Бұл — бір сәт аялдап, өзіңе көңіл бөлу мүмкіндігі.",
+      "eye"
+    ],
+    [
+      "Жаттығулар",
+      "Өзіңе лайық тәсілді тап.",
+      "Тыныс алу, денені шолу және зейінді шоғырландыру — өзіңе уақыт бөлгің келген сәттерге арналған әртүрлі жаттығулар.",
+      "breath"
+    ],
+    [
+      "Өз жазбаң",
+      "Жаттығулар өз даусыңмен естіле алады.",
+      "Мантралар, дұғалар, аффирмациялар немесе музыкамен не фондық дыбыстармен өз жазбаң. Жаныңа жақын үнді өзің таңдайсың.",
+      "practice"
+    ],
+    [
+      "Оқиғаға оралайық",
+      "Әңгіме болды.",
+      "Zefira сол сезім карточкасын сақтап қойды. Енді бұрынғы сөздерге оралып, өзгерісті байқауға болады: «Маңызды нәрсені айта алдым. Енді сол әңгімені еске алу жеңілірек».",
+      "return"
+    ],
+    [
+      "Өз ғарышың",
+      "Бұл жұлдыздың енді өз тарихы бар.",
+      "Шипа тапқан сезім өз ғарышыңдағы жұлдызға айналады. Оған қайта оралып, жүріп өткен жолыңды көре аласың.",
+      "star-story"
+    ],
+    [
+      "Алғашқы мекен",
+      "Қай әлем жаныңа жақын?",
+      "Суреттерді қарап, ішкі күйіңді таныған біреуін таңда.",
+      "gallery"
+    ],
+    [
+      "Музаның жауабы",
+      "",
+      "",
+      "reaction"
+    ],
+    [
+      "Оқиға әуені",
+      "Оқиғаңның өз үні бар.",
+      "Кезеңді таңда — сонификатор сезімдер тарихын калимба әуеніне айналдырады. Жүріп өткен жолыңды жаңаша естуге болады.",
+      "sonifier",
+      [
+        "Бір апта сезімдері · 7 күн",
+        "Калимба · Оқиғаның үні"
+      ]
+    ],
+    [
+      "Жеке кеңістік",
+      "Кей жазбалар тек өзіңе арналған.",
+      "Оларды жасырып, PIN-кодпен қорғай аласың. Жеке дүниеңнің өз жабық кеңістігі болады.",
+      "privacy"
+    ],
+    [
+      "Мақсаттар мен ғарыш",
+      "Мақсаттарыңның өз әлемі пайда болады.",
+      "Мақсатқа қарай ілгерілеуің ғарышыңдағы ғаламшарлармен байланысты. Нақты қадамдар көзге көрінетін жолға айналады.",
+      "goals"
+    ],
+    [
+      "Жақынырақ танысу",
+      "Бір арманыңды болжап көрейін.",
+      "Туған күнің мен жұлдыз белгіңнен бастайық. Ал сен болжамымның дәл келгенін айта аласың.",
+      "birth"
+    ],
+    [
+      "Жақынырақ танысу",
+      "Алда шытырман оқиға күтіп тұрса ше?",
+      "Мергенсің бе? Болжап көрейін: сені жолдың өзі емес, алда еш жаңалық жоқ деген ой көбірек қажытады.",
+      "astro"
+    ],
+    [
+      "Аккаунт",
+      "Google аккаунтыңды қос.",
+      "Ол Zefira-та жақындарыңмен байланысып, сезімдермен, хабарлармен және тапсырмалармен бөлісуге көмектеседі.",
+      "google"
+    ],
+    [
+      "Жақындарың",
+      "«Мен жаныңдамын» дегің келетін жандар бар.",
+      "Үш жақыныңа дейін сезімдермен, хабарлармен және тапсырмалармен бөлісе аласың. Оларды Zefira-қа шақыр — бір-біріңе қолдау көрсетудің тағы бір жолы пайда болады.",
+      "sharing"
+    ],
+    [
+      "Өз әлемің",
+      "Оқиғаң осы әлемнен басталады.",
+      "Алғашқы мекеніңді таңдадың. Енді Zefira-ты ашып, бұл әлемді өз өміріңмен толтыра бастауға болады.",
+      "final"
+    ]
+  ]
+};
+export function getSceneCopy(language="ru"){const code=language==="en"||language==="kk"?language:"ru";return SCENE_COPY[code].map(page=>page.map(value=>Array.isArray(value)?[...value]:value));}

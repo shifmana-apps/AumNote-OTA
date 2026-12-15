@@ -1,0 +1,94 @@
+// Uses the already bundled FreePats recordings, never synthetic replacement tones.
+const ROOTS = [53, 60, 63, 64, 67, 68, 72, 73];
+const TUNES = [0, 25, 5, -40, 7, 17, 22, -15];
+const FIRST_NOTE = 45; // A2; final page ends at A4, below the former D5.
+export const SCENE_COUNT = 21;
+
+/** Each new page raises all three notes by one semitone. A2..A4 stays in a restrained register. */
+export function motifForScene(scene) {
+  if (!Number.isInteger(scene) || scene < 0 || scene >= SCENE_COUNT) throw Error('invalid_comic_scene');
+  return [0,2,4].map(interval=>FIRST_NOTE+scene+interval);
+}
+
+export function advanceAudioProgress(current, scene) {
+  motifForScene(scene);
+  return Math.max(Number.isInteger(current) && current >= 0 && current < SCENE_COUNT ? current : 0, scene);
+}
+
+export function createComicKalimba({onState = () => {}, contextFactory = () => new AudioContext(), fetchSample = fetch} = {}) {
+  let context, output, filter, timer, disposed = false, enabled = true, generation = 0, ordinal = 0;
+  let highest = 0;
+  const buffers = new Map(), nodes = new Set();
+  const emit = state => { if (!disposed) onState({enabled, state, highest}); };
+  function stop() {
+    generation++;
+    clearTimeout(timer);
+    if (context) for (const handle of nodes) {
+      handle.gain.gain.cancelScheduledValues(context.currentTime);
+      handle.gain.gain.setTargetAtTime(0, context.currentTime, .006);
+      try { handle.source.stop(context.currentTime + .03); } catch {}
+    }
+  }
+  function init() {
+    if (context) return;
+    context = contextFactory();
+    output = context.createGain(); output.gain.value = .30;
+    filter = context.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 4200; filter.Q.value = .35;
+    filter.connect(output); output.connect(context.destination);
+  }
+  async function buffer(root, rr) {
+    const key = `${root}-${rr}`;
+    if (!buffers.has(key)) {
+      const pending = (async () => {
+        const response = await fetchSample(`/audio/kalimba-v1/${key}.mp3`);
+        if (!response.ok) throw Error('kalimba_sample_unavailable');
+        return context.decodeAudioData(await response.arrayBuffer());
+      })();
+      buffers.set(key, pending);
+      pending.catch(() => buffers.delete(key));
+    }
+    return buffers.get(key);
+  }
+  async function play(scene, {gesture = false} = {}) {
+    highest = advanceAudioProgress(highest, scene);
+    stop();
+    if (disposed || !enabled || (typeof document !== 'undefined' && document.visibilityState === 'hidden')) return false;
+    if (!context && !gesture) { emit('needs-gesture'); return false; }
+    const request = generation;
+    try {
+      init();
+      // Called synchronously from pointer/key activation for page 1, before an await.
+      const resumed = context.resume();
+      const notes = motifForScene(highest), rr = 1 + ordinal++ % 2;
+      const roots = notes.map(midi => ROOTS.reduce((best, root) => Math.abs(root-midi) < Math.abs(best-midi) ? root : best, ROOTS[0]));
+      const loaded = await Promise.all(roots.map(root => buffer(root, rr)));
+      await resumed;
+      if (disposed || request !== generation || !enabled) return false;
+      if (context.state !== 'running') { emit('needs-gesture'); return false; }
+      const at = context.currentTime + .015;
+      for (let i = 0; i < 3; i++) {
+        const source = context.createBufferSource(), gain = context.createGain();
+        const rate = 2 ** ((notes[i] - roots[i] + TUNES[ROOTS.indexOf(roots[i])] / 100) / 12);
+        source.buffer = loaded[i]; source.playbackRate.value = rate;
+        const start = at + i * .26, duration = Math.min(.95, loaded[i].duration / rate);
+        gain.gain.setValueAtTime(0, start);
+        gain.gain.linearRampToValueAtTime([.29, .25, .21][i], start + .010);
+        gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
+        source.connect(gain); gain.connect(filter);
+        const handle = {source, gain}; nodes.add(handle);
+        source.onended = () => { source.disconnect(); gain.disconnect(); nodes.delete(handle); };
+        source.start(start); source.stop(start + duration + .02);
+      }
+      emit('playing');
+      timer = setTimeout(() => { if (!disposed && request === generation) { void context.suspend().catch(() => {}); emit('ready'); } }, 1450);
+      return true;
+    } catch { if (!disposed && request === generation) emit('unavailable'); return false; }
+  }
+  return {
+    play, stop,
+    restore(scene) { highest = advanceAudioProgress(highest, scene); },
+    setEnabled(value) { enabled = Boolean(value); stop(); emit(enabled ? 'ready' : 'off'); },
+    getSnapshot: () => ({enabled, highest}),
+    dispose() { if (disposed) return; stop(); disposed = true; buffers.clear(); filter?.disconnect(); output?.disconnect(); if (context) void context.close().catch(() => {}); },
+  };
+}

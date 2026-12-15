@@ -1,0 +1,46 @@
+{
+  "baseWebSource": "78996e913d5b5a37ecbe28b12c1ea167dc219bab",
+  "files": {
+    "src/components/HomeActionEntryBridge.tsx": {
+      "after": "c868f65b9ea30ae50fe0ab05450910aed746c810b7288b5bbd3291d157a7f686",
+      "before": "03e04baef51c26a3ed9b546ac9e3d83b9d8d2ead7b5e60e9cd75b5ccd74c5b12"
+    },
+    "src/lib/home-action-entry.ts": {
+      "after": "ff7d398b57b13ab70d3a67fd50ba9c962fb996b2bb4b624fde916dff649e5851",
+      "before": "0dc10de59b896838a72918cf3a4a0cf004736ab480ca8f69e1151a87e1237ed0"
+    },
+    "src/lib/home-action-navigation.ts": {
+      "after": "792090862910d3375d57173a6a3f16994f484c3686cf8be5e7e86bea6fc3e8a9",
+      "before": null
+    },
+    "src/lib/native-home-action-entry.ts": {
+      "after": "db382560781da436bb9160379cc248cac784d805ceb04aecce563c4097d9ddd1",
+      "before": "a51d5db22c193b11d2c880c1f4deff1da0da90c1820830c80d6358131ba5602f"
+    },
+    "src/lib/native-home-action-url.ts": {
+      "after": "4f9936e44fd9bc3be10a061336015b627832c39bef6a4c91b172d78cc5ec1d36",
+      "before": "f61482c7aed93960e0415b8eb070898521a4c8e14ff847fc1221217a2320ff50"
+    },
+    "src/lib/native.ts": {
+      "after": "7638972d2b88292437015bd0ed9d35da06e62ddd739cf8fd067d97030da23eb0",
+      "before": "ac694ce5ecaba1552097354ee9aef8ab9f02e17491720c39c0df6b1f523447d6"
+    },
+    "src/routes/__root.tsx": {
+      "after": "c1d823f18a370e3e645e87721d15be93db16d3af80b8bba77a4e2932191f7c88",
+      "before": "c74969d33d469fbaede497ca493d78f7d4b6dd153653d281eeb1fc280549f6f3"
+    },
+    "src/routes/index.tsx": {
+      "after": "39d3697d37864ffe3b7357e3eb0f2e87582085722b9afcf14fd1df563fddfc56",
+      "before": "0797da1644ad2ad6f326dcb6a0deb4c7cc307f6af148cec0395ddb21ded08b85"
+    }
+  },
+  "reviewedWebSource": "668657a300e433dc52a4e7326081657a69cabf1f",
+  "schema": 1,
+  "tests": {
+    "scripts/tests/home-action-entry-browser.mjs": "66fe14ed59ebaa2540f2d8b9ae62e29f098b9b4a1c9d32693a7b7f98c050c2a2",
+    "scripts/tests/home-action-entry.test.mjs": "252d73fc6124c46df4a8e8029e564635119cf75774551d7f71e3a13e0e8d5ab0",
+    "scripts/tests/home-action-navigation.test.mjs": "17a5212503b3a4ada5f5dcaf9229210273d925a66f99e5ff4840b71c5b11df92",
+    "scripts/tests/native-home-action-url.test.mjs": "fe69dd6224b1c65fb217e68286b82d1f77ff02d8b8975e38b563e39d5ca96861",
+    "scripts/tests/widget-native-startup.test.mjs": "910c4808dcacbb8bc7f2671f07697b90ec9b246e685103b3e3b3978eae79760a"
+  }
+}

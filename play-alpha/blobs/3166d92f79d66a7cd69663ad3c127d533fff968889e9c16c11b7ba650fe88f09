@@ -1,0 +1,120 @@
+{
+  "version": "aumnote-growth-scene-v4-product-clean-plate-28662",
+  "canvas": {
+    "width": 941,
+    "height": 1672
+  },
+  "treeOnSceneUrl": "/growth/tree-final-master.webp",
+  "treeOffSceneUrl": "/growth/real-sky/aumnote-growth-tree-off-scene-v4.webp",
+  "skyDomainMaskUrl": "/growth/real-sky/aumnote-growth-sky-domain-mask-v3.png",
+  "treeStarBlockerUrl": "/growth/real-sky/aumnote-growth-tree-star-blocker-v4.png",
+  "treeLargeGapsUrl": "/growth/real-sky/aumnote-growth-tree-large-gaps-v4.png",
+  "treeInteractionZoneUrl": "/growth/real-sky/aumnote-growth-tree-interaction-zone-v4.png",
+  "rules": {
+    "treeOnUsesUntouchedMaster": true,
+    "treeOffPreservesPermanentRoots": true,
+    "catalogNeverDependsOnTree": true,
+    "sixConservativeRealGapsOnly": true,
+    "cloudsDoNotClassifyStars": true,
+    "treeOffLandscapeGeometryLocked": true,
+    "outsideApprovedZonePixelIdentical": true,
+    "runtimeArchitectureUnchanged": true,
+    "starCatalogUntouchedByLandscapeLock": true,
+    "treeOffProductCleanPlatePolished": true,
+    "starCatalogUntouchedByCleanPlatePolish": true,
+    "detachedLeftCrownBlockerArtifactRemoved": true,
+    "nightAndStarsFadeBeforeMountainBoundary": true
+  },
+  "largeGaps": [
+    {
+      "areaPx": 123,
+      "centroid": {
+        "x": 553.85,
+        "y": 887.47
+      },
+      "bbox": {
+        "x": 544,
+        "y": 876,
+        "width": 19,
+        "height": 22
+      }
+    },
+    {
+      "areaPx": 201,
+      "centroid": {
+        "x": 376.86,
+        "y": 957.64
+      },
+      "bbox": {
+        "x": 364,
+        "y": 947,
+        "width": 26,
+        "height": 20
+      }
+    },
+    {
+      "areaPx": 340,
+      "centroid": {
+        "x": 534.11,
+        "y": 972.6
+      },
+      "bbox": {
+        "x": 527,
+        "y": 953,
+        "width": 21,
+        "height": 39
+      }
+    },
+    {
+      "areaPx": 170,
+      "centroid": {
+        "x": 611.61,
+        "y": 979.5
+      },
+      "bbox": {
+        "x": 599,
+        "y": 973,
+        "width": 27,
+        "height": 18
+      }
+    },
+    {
+      "areaPx": 42,
+      "centroid": {
+        "x": 579.76,
+        "y": 945.0
+      },
+      "bbox": {
+        "x": 576,
+        "y": 938,
+        "width": 9,
+        "height": 14
+      }
+    },
+    {
+      "areaPx": 61,
+      "centroid": {
+        "x": 531.57,
+        "y": 776.69
+      },
+      "bbox": {
+        "x": 523,
+        "y": 770,
+        "width": 16,
+        "height": 13
+      }
+    }
+  ],
+  "sha256": {
+    "treeOn": "3bdfc58f1a635991b5d8990067e4b58f51f39c0de5a347bf7bf1d47524fe7720",
+    "treeOff": "04cb1656f81f73598a3d3fdd4b17ca50177e8335c8beaf511591c4de709cdad1",
+    "sky": "2c19973eceab9e59c55b6b07f895e2ea82c141563825da2cf7d1471ed15ebf88",
+    "blocker": "8ed15cbb6a8b9ef75c01147839ffb4bd3ccda87ac27a72ca999eb946955c5c7c",
+    "gaps": "ecddbcbc1ed33f259803a2a32c74a545a6c17b6c2939358b2032a30526687740",
+    "treeOffGeometryLockMask": "aea236c88c118cb61ca6e2d6f4060eb3a14f8a38d47e36281496d43fb1054939",
+    "interaction": "919c5d37923cec636514c16b967b195b149ee8272bfc44dcc431b2cf7f857d05",
+    "horizonFade": "dee10df01d50d991b88e3cf9aa9075f6648c501ac39cc06ebcce9dc102d0a017"
+  },
+  "treeOffGeometryLockMaskUrl": "/growth/real-sky/aumnote-growth-tree-off-geometry-lock-mask-v1.png",
+  "horizonFadeMaskUrl": "/growth/real-sky/aumnote-growth-horizon-fade-mask-v1.png"
+}

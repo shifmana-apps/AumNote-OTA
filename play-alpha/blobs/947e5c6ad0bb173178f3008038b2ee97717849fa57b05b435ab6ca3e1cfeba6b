@@ -1,0 +1,308 @@
+[
+  {
+    "id": "abode-1",
+    "order": 1,
+    "image": "/soul-map/artworks/v20261024/abode-01.webp",
+    "titleKey": "abodes.abode-1.title",
+    "meaningKey": "abodes.abode-1.meaning",
+    "headingKey": "abodes.abode-1.heading",
+    "replyKey": "abodes.abode-1.reply"
+  },
+  {
+    "id": "abode-2",
+    "order": 2,
+    "image": "/soul-map/artworks/v20261024/abode-02.webp",
+    "titleKey": "abodes.abode-2.title",
+    "meaningKey": "abodes.abode-2.meaning",
+    "headingKey": "abodes.abode-2.heading",
+    "replyKey": "abodes.abode-2.reply"
+  },
+  {
+    "id": "abode-3",
+    "order": 3,
+    "image": "/soul-map/artworks/v20261024/abode-03.webp",
+    "titleKey": "abodes.abode-3.title",
+    "meaningKey": "abodes.abode-3.meaning",
+    "headingKey": "abodes.abode-3.heading",
+    "replyKey": "abodes.abode-3.reply"
+  },
+  {
+    "id": "abode-4",
+    "order": 4,
+    "image": "/soul-map/artworks/v20261024/abode-04.webp",
+    "titleKey": "abodes.abode-4.title",
+    "meaningKey": "abodes.abode-4.meaning",
+    "headingKey": "abodes.abode-4.heading",
+    "replyKey": "abodes.abode-4.reply"
+  },
+  {
+    "id": "abode-5",
+    "order": 5,
+    "image": "/soul-map/artworks/v20261024/abode-05.webp",
+    "titleKey": "abodes.abode-5.title",
+    "meaningKey": "abodes.abode-5.meaning",
+    "headingKey": "abodes.abode-5.heading",
+    "replyKey": "abodes.abode-5.reply"
+  },
+  {
+    "id": "abode-6",
+    "order": 6,
+    "image": "/soul-map/artworks/v20261024/abode-06.webp",
+    "titleKey": "abodes.abode-6.title",
+    "meaningKey": "abodes.abode-6.meaning",
+    "headingKey": "abodes.abode-6.heading",
+    "replyKey": "abodes.abode-6.reply"
+  },
+  {
+    "id": "abode-7",
+    "order": 7,
+    "image": "/soul-map/artworks/v20261024/abode-07.webp",
+    "titleKey": "abodes.abode-7.title",
+    "meaningKey": "abodes.abode-7.meaning",
+    "headingKey": "abodes.abode-7.heading",
+    "replyKey": "abodes.abode-7.reply"
+  },
+  {
+    "id": "abode-8",
+    "order": 8,
+    "image": "/soul-map/artworks/v20261024/abode-08.webp",
+    "titleKey": "abodes.abode-8.title",
+    "meaningKey": "abodes.abode-8.meaning",
+    "headingKey": "abodes.abode-8.heading",
+    "replyKey": "abodes.abode-8.reply"
+  },
+  {
+    "id": "abode-9",
+    "order": 9,
+    "image": "/soul-map/artworks/v20261024/abode-09.webp",
+    "titleKey": "abodes.abode-9.title",
+    "meaningKey": "abodes.abode-9.meaning",
+    "headingKey": "abodes.abode-9.heading",
+    "replyKey": "abodes.abode-9.reply"
+  },
+  {
+    "id": "abode-10",
+    "order": 10,
+    "image": "/soul-map/artworks/v20261024/abode-10.webp",
+    "titleKey": "abodes.abode-10.title",
+    "meaningKey": "abodes.abode-10.meaning",
+    "headingKey": "abodes.abode-10.heading",
+    "replyKey": "abodes.abode-10.reply"
+  },
+  {
+    "id": "abode-11",
+    "order": 11,
+    "image": "/soul-map/artworks/v20261024/abode-11.webp",
+    "titleKey": "abodes.abode-11.title",
+    "meaningKey": "abodes.abode-11.meaning",
+    "headingKey": "abodes.abode-11.heading",
+    "replyKey": "abodes.abode-11.reply"
+  },
+  {
+    "id": "abode-12",
+    "order": 12,
+    "image": "/soul-map/artworks/v20261024/abode-12.webp",
+    "titleKey": "abodes.abode-12.title",
+    "meaningKey": "abodes.abode-12.meaning",
+    "headingKey": "abodes.abode-12.heading",
+    "replyKey": "abodes.abode-12.reply"
+  },
+  {
+    "id": "abode-13",
+    "order": 13,
+    "image": "/soul-map/artworks/v20261024/abode-13.webp",
+    "titleKey": "abodes.abode-13.title",
+    "meaningKey": "abodes.abode-13.meaning",
+    "headingKey": "abodes.abode-13.heading",
+    "replyKey": "abodes.abode-13.reply"
+  },
+  {
+    "id": "abode-14",
+    "order": 14,
+    "image": "/soul-map/artworks/v20261024/abode-14.webp",
+    "titleKey": "abodes.abode-14.title",
+    "meaningKey": "abodes.abode-14.meaning",
+    "headingKey": "abodes.abode-14.heading",
+    "replyKey": "abodes.abode-14.reply"
+  },
+  {
+    "id": "abode-15",
+    "order": 15,
+    "image": "/soul-map/artworks/v20261024/abode-15.webp",
+    "titleKey": "abodes.abode-15.title",
+    "meaningKey": "abodes.abode-15.meaning",
+    "headingKey": "abodes.abode-15.heading",
+    "replyKey": "abodes.abode-15.reply"
+  },
+  {
+    "id": "abode-16",
+    "order": 16,
+    "image": "/soul-map/artworks/v20261024/abode-16.webp",
+    "titleKey": "abodes.abode-16.title",
+    "meaningKey": "abodes.abode-16.meaning",
+    "headingKey": "abodes.abode-16.heading",
+    "replyKey": "abodes.abode-16.reply"
+  },
+  {
+    "id": "abode-17",
+    "order": 17,
+    "image": "/soul-map/artworks/v20261024/abode-17.webp",
+    "titleKey": "abodes.abode-17.title",
+    "meaningKey": "abodes.abode-17.meaning",
+    "headingKey": "abodes.abode-17.heading",
+    "replyKey": "abodes.abode-17.reply"
+  },
+  {
+    "id": "abode-18",
+    "order": 18,
+    "image": "/soul-map/artworks/v20261024/abode-18.webp",
+    "titleKey": "abodes.abode-18.title",
+    "meaningKey": "abodes.abode-18.meaning",
+    "headingKey": "abodes.abode-18.heading",
+    "replyKey": "abodes.abode-18.reply"
+  },
+  {
+    "id": "abode-19",
+    "order": 19,
+    "image": "/soul-map/artworks/v20261024/abode-19.webp",
+    "titleKey": "abodes.abode-19.title",
+    "meaningKey": "abodes.abode-19.meaning",
+    "headingKey": "abodes.abode-19.heading",
+    "replyKey": "abodes.abode-19.reply"
+  },
+  {
+    "id": "abode-20",
+    "order": 20,
+    "image": "/soul-map/artworks/v20261024/abode-20.webp",
+    "titleKey": "abodes.abode-20.title",
+    "meaningKey": "abodes.abode-20.meaning",
+    "headingKey": "abodes.abode-20.heading",
+    "replyKey": "abodes.abode-20.reply"
+  },
+  {
+    "id": "abode-21",
+    "order": 21,
+    "image": "/soul-map/artworks/v20261024/abode-21.webp",
+    "titleKey": "abodes.abode-21.title",
+    "meaningKey": "abodes.abode-21.meaning",
+    "headingKey": "abodes.abode-21.heading",
+    "replyKey": "abodes.abode-21.reply"
+  },
+  {
+    "id": "abode-22",
+    "order": 22,
+    "image": "/soul-map/artworks/v20261024/abode-22.webp",
+    "titleKey": "abodes.abode-22.title",
+    "meaningKey": "abodes.abode-22.meaning",
+    "headingKey": "abodes.abode-22.heading",
+    "replyKey": "abodes.abode-22.reply"
+  },
+  {
+    "id": "abode-23",
+    "order": 23,
+    "image": "/soul-map/artworks/v20261024/abode-23.webp",
+    "titleKey": "abodes.abode-23.title",
+    "meaningKey": "abodes.abode-23.meaning",
+    "headingKey": "abodes.abode-23.heading",
+    "replyKey": "abodes.abode-23.reply"
+  },
+  {
+    "id": "abode-24",
+    "order": 24,
+    "image": "/soul-map/artworks/v20261024/abode-24.webp",
+    "titleKey": "abodes.abode-24.title",
+    "meaningKey": "abodes.abode-24.meaning",
+    "headingKey": "abodes.abode-24.heading",
+    "replyKey": "abodes.abode-24.reply"
+  },
+  {
+    "id": "abode-25",
+    "order": 25,
+    "image": "/soul-map/artworks/v20261024/abode-25.webp",
+    "titleKey": "abodes.abode-25.title",
+    "meaningKey": "abodes.abode-25.meaning",
+    "headingKey": "abodes.abode-25.heading",
+    "replyKey": "abodes.abode-25.reply"
+  },
+  {
+    "id": "abode-26",
+    "order": 26,
+    "image": "/soul-map/artworks/v20261024/abode-26.webp",
+    "titleKey": "abodes.abode-26.title",
+    "meaningKey": "abodes.abode-26.meaning",
+    "headingKey": "abodes.abode-26.heading",
+    "replyKey": "abodes.abode-26.reply"
+  },
+  {
+    "id": "abode-27",
+    "order": 27,
+    "image": "/soul-map/artworks/v20261024/abode-27.webp",
+    "titleKey": "abodes.abode-27.title",
+    "meaningKey": "abodes.abode-27.meaning",
+    "headingKey": "abodes.abode-27.heading",
+    "replyKey": "abodes.abode-27.reply"
+  },
+  {
+    "id": "abode-28",
+    "order": 28,
+    "image": "/soul-map/artworks/v20261024/abode-28.webp",
+    "titleKey": "abodes.abode-28.title",
+    "meaningKey": "abodes.abode-28.meaning",
+    "headingKey": "abodes.abode-28.heading",
+    "replyKey": "abodes.abode-28.reply"
+  },
+  {
+    "id": "abode-29",
+    "order": 29,
+    "image": "/soul-map/artworks/v20261024/abode-29.webp",
+    "titleKey": "abodes.abode-29.title",
+    "meaningKey": "abodes.abode-29.meaning",
+    "headingKey": "abodes.abode-29.heading",
+    "replyKey": "abodes.abode-29.reply"
+  },
+  {
+    "id": "abode-30",
+    "order": 30,
+    "image": "/soul-map/artworks/v20261024/abode-30.webp",
+    "titleKey": "abodes.abode-30.title",
+    "meaningKey": "abodes.abode-30.meaning",
+    "headingKey": "abodes.abode-30.heading",
+    "replyKey": "abodes.abode-30.reply"
+  },
+  {
+    "id": "abode-31",
+    "order": 31,
+    "image": "/soul-map/artworks/v20261024/abode-31.webp",
+    "titleKey": "abodes.abode-31.title",
+    "meaningKey": "abodes.abode-31.meaning",
+    "headingKey": "abodes.abode-31.heading",
+    "replyKey": "abodes.abode-31.reply"
+  },
+  {
+    "id": "abode-32",
+    "order": 32,
+    "image": "/soul-map/artworks/v20261024/abode-32.webp",
+    "titleKey": "abodes.abode-32.title",
+    "meaningKey": "abodes.abode-32.meaning",
+    "headingKey": "abodes.abode-32.heading",
+    "replyKey": "abodes.abode-32.reply"
+  },
+  {
+    "id": "abode-33",
+    "order": 33,
+    "image": "/soul-map/artworks/v20261024/abode-33.webp",
+    "titleKey": "abodes.abode-33.title",
+    "meaningKey": "abodes.abode-33.meaning",
+    "headingKey": "abodes.abode-33.heading",
+    "replyKey": "abodes.abode-33.reply"
+  },
+  {
+    "id": "abode-34",
+    "order": 34,
+    "image": "/soul-map/artworks/v20261024/abode-34.webp",
+    "titleKey": "abodes.abode-34.title",
+    "meaningKey": "abodes.abode-34.meaning",
+    "headingKey": "abodes.abode-34.heading",
+    "replyKey": "abodes.abode-34.reply"
+  }
+]

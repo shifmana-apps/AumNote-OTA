@@ -1,0 +1,46 @@
+/* The artwork owns the space above the compact, fully visible reading panel. */
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#f7f2e9}
+#aum-reader{height:100%;height:100dvh;padding:0;font-size:16px;line-height:1.4}
+#aum-reader .ar-paper{height:100%;width:100%;max-width:960px;display:flex;flex-direction:column;gap:0;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));border-radius:0}
+#aum-reader header{flex:none;flex-wrap:nowrap;gap:8px;padding:0 0 4px;min-height:44px}
+#aum-reader .ar-brand{margin-right:auto;font-size:23px}
+#aum-reader #ar-sound{width:auto;height:44px;min-width:44px;padding:8px;display:flex;align-items:center;justify-content:center;gap:5px;position:relative;white-space:nowrap;font-size:12px}
+#aum-reader #ar-sound svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#aum-reader #ar-sound[data-state="starting"]{opacity:.65}
+#aum-reader #ar-sound[data-state="blocked"]::after{content:'!';position:absolute;right:3px;top:0;font-size:13px;font-weight:600;color:var(--ink)}
+#aum-reader #ar-review-close{width:44px;flex:none;font-size:24px;padding:0}
+#aum-reader .ar-position{flex:none;flex-wrap:nowrap;gap:8px;font-size:12px;margin:0 0 4px}
+#aum-reader #ar-subposition{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#aum-reader .ar-track{flex:none;margin:0 0 6px;height:2px}
+#aum-reader .ar-artwork{flex:1;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#aum-reader figure{flex:none;margin:0;max-width:100%;max-height:100%}
+#aum-reader #ar-art,#aum-reader #ar-scene{display:block;width:100%!important;height:100%!important;object-fit:contain;border-radius:3px}
+#aum-reader .ar-page{font-size:clamp(8px,1.6vh,13px)}
+#aum-reader #ar-locked{min-height:0;height:100%;gap:10px}
+#aum-reader .ar-controls{flex:none;min-width:0;padding-top:10px}
+#aum-reader #ar-kicker{display:none}
+#aum-reader h2{font-size:clamp(21px,2.8vh,27px);line-height:1.14;margin:0 0 6px}
+#aum-reader p{margin:0 0 6px}
+#aum-reader p:empty,#aum-reader #ar-extra:empty,#aum-reader #ar-answers:empty{display:none!important}
+#aum-reader #ar-caption{font-size:13px;line-height:1.3;margin-top:5px}
+#aum-reader #ar-world-selector{margin:0 0 8px;gap:6px}
+#aum-reader #ar-world-selector label{display:none}
+#aum-reader #ar-world-nav{margin:6px 0;gap:8px}
+#aum-reader button,#aum-reader select{font-size:15px;line-height:1.25;min-height:44px}
+#aum-reader button{padding:9px 11px}
+#aum-reader #ar-answers{gap:5px;margin-top:8px}
+#aum-reader #ar-response{margin-top:7px}
+#aum-reader[data-kind="astro"] h2{display:none}
+#aum-reader[data-kind="astro"][data-answered="true"] #ar-text{display:none}
+#aum-reader #ar-extra{gap:7px!important;margin-top:8px}
+#aum-reader #ar-extra input{padding:8px;min-height:44px}
+#aum-reader #ar-extra label{font-size:12px;gap:2px!important}
+#aum-reader #ar-audio-status{font-size:12px;line-height:1.2;margin-top:5px}
+#aum-reader footer{margin:10px 0 0;gap:8px}
+#aum-reader #ar-next{flex:1}
+@media(max-height:650px){#aum-reader{font-size:14px;line-height:1.3}#aum-reader .ar-controls{padding-top:6px}#aum-reader h2{font-size:20px}#aum-reader footer{margin-top:6px}#aum-reader #ar-caption{font-size:12px}#aum-reader #ar-answers{margin-top:5px}#aum-reader .ar-page{font-size:9px}}
+@media(orientation:landscape) and (max-height:600px){#aum-reader .ar-paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:44px 20px 4px minmax(0,1fr);column-gap:18px}#aum-reader header,#aum-reader .ar-position,#aum-reader .ar-track{grid-column:1/-1}#aum-reader .ar-artwork{height:100%}#aum-reader .ar-controls{grid-column:2;grid-row:4;align-self:center;padding-top:0}#aum-reader h2{font-size:20px}}
+
+/* Name entry at keyboard-sized heights. */
+@media(max-height:480px){#aum-reader[data-kind="welcome"] .ar-paper{display:flex}#aum-reader[data-kind="welcome"] .ar-artwork{display:none}#aum-reader[data-kind="welcome"] .ar-controls{margin-top:auto;padding-top:4px}#aum-reader[data-kind="welcome"] #ar-name-help{font-size:12px}}

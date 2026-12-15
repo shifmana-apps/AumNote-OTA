@@ -1,0 +1,11 @@
+# All-sky photographic panorama
+
+Source: https://www.eso.org/public/images/eso0932a/
+Downloaded 2026-10-10 from https://cdn.eso.org/images/publicationjpg/eso0932a.jpg (4000 × 2000).
+Credit: ESO/S. Brunier
+License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Usage policy: https://www.eso.org/public/outreach/copyright/
+
+Adaptation: resampled to 2160 × 1080; median filtering and restrained blur suppress discrete photographic stars so the HYG/Yale catalogue remains the point-source authority; WebP encoding; runtime exposure and colour grading; projection through the existing Galactic-to-equatorial camera transform. No AI alteration. Integrated photographic light is not a new achievement catalogue or simulated nearby dust geometry.
+
+The existing Gaia asset and its attribution remain as historical resources; the active renderer uses ESO. ESO/S. Brunier credit is visible on the sky and linked in the View panel.

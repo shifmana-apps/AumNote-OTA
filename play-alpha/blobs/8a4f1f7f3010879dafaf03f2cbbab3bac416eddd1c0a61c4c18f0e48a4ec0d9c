@@ -1,0 +1,44 @@
+// All coordinates are relative to the approved image. Art itself is never cropped.
+const z=(x,y,w,h,tail='left')=>({x,y,w,h,tail});
+const r=(x,y,w,h)=>({x,y,w,h});
+// Authored against the approved v11 panels. Every line remains in its scene.
+export const SPEECH_LAYOUT={
+ p01:{zones:[z(0.53,0.045,0.42,0.17),z(0.61,0.25,0.35,0.18),z(0.55,0.7,0.41,0.17)],protected:[r(.24,.05,.28,.18),r(.25,.67,.29,.16)]},
+ p02:{zones:[z(0.37,0.04,0.4,0.19),z(0.06,0.43,0.34,0.16),z(0.03,0.77,0.7,0.12)],protected:[r(.13,.04,.22,.17),r(.59,.35,.30,.19)]},
+ p03:{zones:[z(0.55,0.04,0.34,0.18),z(0.19,0.35,0.37,0.2),z(0.04,0.85,0.36,0.14)],protected:[r(.65,.35,.28,.22)]},
+ p04:{zones:[z(0.32,0.04,0.45,0.19),z(0.04,0.335,0.38,0.19),z(0.02,0.71,0.39,0.22)],protected:[r(.08,.04,.23,.22),r(.63,.35,.25,.18),r(.67,.69,.25,.19)]},
+ p06:{zones:[z(0.06,0.04,0.48,0.19),z(0.04,0.42,0.37,0.18),z(0.03,0.68,0.38,0.24)],protected:[r(.66,.37,.23,.20)]},
+ p08:{zones:[z(0.04,0.73,0.52,0.24)],protected:[r(.0967,.1543,.4434,.4434),r(.66,.25,.29,.23)]},
+ p09:{zones:[z(0.54,0.045,0.42,0.24),z(0.055,0.37,0.39,0.17),z(0.54,0.73,0.42,0.23)],protected:[r(.13,.04,.28,.17),r(.16,.70,.23,.17)]},
+ p10:{zones:[z(0.49,0.03,0.31,0.2),z(0.11,0.49,0.78,0.14),z(0.70,0.64,0.29,0.26)],protected:[r(.22,.03,.27,.20),r(.04,.62,.25,.20)]},
+ p11:{zones:[z(0.43,0.03,0.33,0.2),z(0.03,0.35,0.35,0.24),z(0.03,0.68,0.37,0.22)],protected:[r(.13,.03,.25,.25),r(.77,.10,.20,.18)]},
+ p12:{zones:[z(0.03,0.03,0.36,0.18),z(0.03,0.365,0.47,0.18),z(0.03,0.7,0.43,0.23)],protected:[r(.67,.07,.22,.18),r(.48,.72,.28,.19)]},
+ p13:{zones:[z(0.03,0.03,0.47,0.18),z(0.03,0.35,0.39,0.22),z(0.03,0.7,0.31,0.2)],protected:[r(.43,.42,.31,.19)]},
+ p14:{zones:[z(0.03,0.03,0.46,0.18),z(0.03,0.4,0.45,0.24),z(0.03,0.75,0.26,0.22)],protected:[r(.30,.73,.24,.18)]},
+ p15:{zones:[z(0.44,0.04,0.44,0.22),z(0.03,0.34,0.45,0.23),z(0.03,0.7,0.36,0.22)],protected:[r(.58,.37,.27,.18),r(.40,.70,.25,.17)]},
+ p16:{zones:[z(0.4,0.04,0.43,0.22),z(0.03,0.64,0.37,0.22),z(0.1,0.88,0.8,0.12)],protected:[r(.05,.03,.28,.23)]},
+ p17:{zones:[z(0.32,0.04,0.43,0.23),null,z(0.5,0.73,0.47,0.24)],protected:[r(.18,.27,.24,.19)]},
+ p18:{zones:[z(0.03,0.04,0.38,0.22),z(0.03,0.36,0.35,0.27),z(0.03,0.7,0.38,0.27)],protected:[]},
+ p19:{zones:[z(0.52,0.04,0.44,0.22),z(0.06,0.375,0.40,0.28),z(0.46,0.675,0.52,0.16)],protected:[r(.15,.04,.26,.20),r(.12,.73,.28,.18),r(.60,.80,.37,.14)]},
+ p20:{zones:[z(0.49,0.04,0.41,0.25),z(0.04,0.4,0.37,0.28),z(0.14,0.75,0.38,0.24)],protected:[r(.15,.045,.26,.18)]},
+ p21:{zones:[z(0.5,0.04,0.36,0.26),z(0.32,0.39,0.32,0.28),z(0.04,0.72,0.35,0.24)],protected:[r(.15,.04,.25,.18),r(.06,.40,.24,.18),r(.58,.73,.25,.20)]},
+ p22:{zones:[z(0.18,0.05,0.72,0.16),z(0.57,0.32,0.4,0.27),z(0.45,0.84,0.44,0.16)],protected:[r(.16,.20,.34,.26)]},
+ p05:{zones:[],protected:[r(.15,.08,.68,.73)]},
+};
+export function overlaps(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
+export function placeSpeech(figure,sceneId,lines,{createBubble,scale=1,extraProtected=[]}={}){
+ const spec=SPEECH_LAYOUT[sceneId]??{zones:[],protected:[]};
+ const placed=[],fallback=[];const width=figure.clientWidth,height=figure.clientHeight;
+ for(let i=0;i<lines.length;i++){
+  const text=lines[i];if(!text)continue;
+  const zone=spec.zones[i];if(!zone){fallback.push(text);continue;}
+  const bubble=createBubble(text);bubble.className='comic-speech';bubble.dataset.tail=zone.tail;bubble.dataset.line=String(i+1);
+  Object.assign(bubble.style,{left:`${zone.x*100}%`,top:`${zone.y*100}%`,width:`${zone.w*100}%`,visibility:'hidden'});
+  figure.append(bubble);
+  const box={x:zone.x,y:zone.y,w:zone.w,h:bubble.offsetHeight/height};
+  if(!width||!height){bubble.remove();fallback.push(text);continue;}
+  bubble.dataset.layoutOverlap=String([...spec.protected,...extraProtected].some(p=>overlaps(box,p))||placed.some(p=>overlaps(box,p)));
+  bubble.style.visibility='visible';placed.push(box);
+ }
+ return {fallback,placed};
+}

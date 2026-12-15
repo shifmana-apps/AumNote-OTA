@@ -1,0 +1,22 @@
+/** Translated illustration labels, never live controls or delivery receipts. */
+export const ILLUSTRATED_UI=Object.freeze({
+ p02:Object.freeze([{"key":"action.google","x":41,"y":62,"w":15}]),
+ p03:Object.freeze([]),
+ p04:Object.freeze([{"key":"illustrated.communication","x":58,"y":75,"w":27},{"key":"illustrated.relationships","x":60,"y":80,"w":27},{"key":"illustrated.work","x":59,"y":85,"w":27}]),
+ p09:Object.freeze([{"key":"widget.add","x":38,"y":51,"w":23}]),
+ p10:Object.freeze([{"key":"route.emotions","x":59,"y":75,"w":25},{"key":"route.trustedChat","x":61,"y":84,"w":27}]),
+ p11:Object.freeze([{"key":"illustrated.connectionConfirm","x":39,"y":91,"w":25}]),
+ p12:Object.freeze([{"key":"example.chatMessage","x":42,"y":25,"w":27},{"key":"action.record","x":30,"y":50,"w":22},{"key":"chat.radio","x":70,"y":42,"w":19}]),
+ p13:Object.freeze([{"key":"action.choosePerson","x":72,"y":13,"w":22},{"key":"action.touch","x":61,"y":24,"w":27},{"key":"illustrated.touchWidget","x":18,"y":55,"w":22}]),
+ p14:Object.freeze([{"key":"illustrated.crop","x":56,"y":31,"w":20},{"key":"action.sendPhoto","x":27,"y":63,"w":27},{"key":"illustrated.photoWidget","x":83,"y":51,"w":25}]),
+ p15:Object.freeze([{"key":"illustrated.taskDate","x":76,"y":25,"w":25},{"key":"illustrated.taskTime","x":78,"y":29,"w":23},{"key":"example.task","x":30,"y":51,"w":24},{"key":"illustrated.taskDone","x":84,"y":91,"w":20}]),
+ p16:Object.freeze([{"key":"action.appendRecord","x":82,"y":30,"w":24},{"key":"field.write","x":61,"y":70,"w":29},{"key":"field.voice","x":54,"y":81,"w":27}]),
+ p17:Object.freeze([{"key":"field.write","x":55,"y":39,"w":15},{"key":"field.voice","x":69,"y":39,"w":15},{"key":"field.draw","x":86,"y":39,"w":18},{"key":"tool.mantras","x":55,"y":49,"w":15},{"key":"tool.breath","x":70,"y":49,"w":15},{"key":"tool.bodyScan","x":85,"y":49,"w":15}]),
+ p18:Object.freeze([{"key":"example.historyLater","x":61,"y":37,"w":37},{"key":"tool.breath","x":50,"y":60,"w":22},{"key":"evaluation.better","x":72,"y":77,"w":21},{"key":"evaluation.same","x":72,"y":82,"w":21},{"key":"evaluation.worse","x":72,"y":87,"w":21}]),
+ p19:Object.freeze([{"key":"action.record","x":64,"y":47.5,"w":26},{"key":"action.listen","x":62,"y":51.5,"w":26},{"key":"action.use","x":60,"y":55.5,"w":26},{"key":"tool.breath","x":70,"y":81,"w":21},{"key":"tool.bodyScan","x":87,"y":81,"w":21}]),
+ p20:Object.freeze([{"key":"example.emotion","x":80,"y":27,"w":25},{"key":"action.use","x":64,"y":66,"w":22},{"key":"cover.label","x":83,"y":86,"w":29}]),
+ p21:Object.freeze([{"key":"action.share","x":80,"y":33,"w":22},{"key":"action.choosePerson","x":90,"y":48,"w":29},{"key":"action.send","x":80,"y":68,"w":26}]),
+ p22:Object.freeze([{"key":"nav.openApp","x":78,"y":70,"w":28}]),
+});
+export function illustratedUiForScene(sceneId){return ILLUSTRATED_UI[sceneId]??[];}
+export function illustratedNoticeKey(sceneId){return /^p1[1-5]$/.test(sceneId)?"illustrated.later":sceneId==="p09"?"illustrated.widgetNotice":"illustrated.example";}

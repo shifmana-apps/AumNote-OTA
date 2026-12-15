@@ -1,0 +1,170 @@
+(function () {
+  "use strict";
+
+  var MIN_CHROMIUM = 111;
+  var BOOT_TIMEOUT_MS = 12000;
+  var script = document.currentScript;
+  var entry = script && script.getAttribute("data-aumnote-entry");
+  var preflight = script && script.getAttribute("data-aumnote-preflight") === "true";
+  var state = window.__AUMNOTE_BOOT_GUARD_STATE__;
+
+  if (!state) {
+    state = {
+      terminal: false,
+      timer: 0,
+      listenersInstalled: false,
+      blocked: false,
+      detectedMajor: 0,
+      moduleInserted: false,
+      domReadyWaitInstalled: false
+    };
+    window.__AUMNOTE_BOOT_GUARD_STATE__ = state;
+  }
+
+  function chromiumMajor() {
+    var match = String(navigator.userAgent || "").match(/(?:Chrome|Chromium)\/(\d+)/);
+    return match ? parseInt(match[1], 10) : 0;
+  }
+
+  function clearBootTimer() {
+    if (state.timer) {
+      window.clearTimeout(state.timer);
+      state.timer = 0;
+    }
+  }
+
+  function startBootTimer() {
+    clearBootTimer();
+    if (state.recoveryGateActive || state.terminal || state.blocked || window.__AUMNOTE_APP_BOOTED__ === true) return;
+    state.timer = window.setTimeout(function () {
+      if (state.recoveryGateActive) return;
+      if (window.__AUMNOTE_APP_BOOTED__ !== true) {
+        renderTerminal("Zefira запускается некорректно", "Основной экран не подтвердил запуск за допустимое время.", "BOOT_TIMEOUT");
+      }
+    }, BOOT_TIMEOUT_MS);
+  }
+
+  function appendLine(parent, text, strong) {
+    var line = document.createElement("div");
+    line.textContent = text;
+    line.style.marginTop = strong ? "0" : "10px";
+    line.style.fontWeight = strong ? "700" : "400";
+    line.style.fontSize = strong ? "20px" : "14px";
+    line.style.lineHeight = strong ? "1.25" : "1.45";
+    parent.appendChild(line);
+  }
+
+  function renderTerminal(title, message, code) {
+    if (state.terminal || window.__AUMNOTE_APP_BOOTED__ === true) return;
+    var root = document.getElementById("root") || document.body;
+    if (!root) {
+      document.addEventListener("DOMContentLoaded", function () {
+        renderTerminal(title, message, code);
+      }, { once: true });
+      return;
+    }
+
+    state.terminal = true;
+    clearBootTimer();
+    while (root.firstChild) root.removeChild(root.firstChild);
+
+    var shell = document.createElement("main");
+    shell.setAttribute("role", "alert");
+    shell.setAttribute("aria-live", "assertive");
+    shell.style.boxSizing = "border-box";
+    shell.style.minHeight = "100vh";
+    shell.style.padding = "28px 22px";
+    shell.style.background = "#f3e4c9";
+    shell.style.color = "#332c27";
+    shell.style.fontFamily = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    shell.style.display = "flex";
+    shell.style.flexDirection = "column";
+    shell.style.justifyContent = "center";
+
+    appendLine(shell, title, true);
+    appendLine(shell, message, false);
+    appendLine(shell, "Код запуска: " + code, false);
+    root.appendChild(shell);
+  }
+
+  function supportedRuntime() {
+    var major = chromiumMajor();
+    state.detectedMajor = major;
+    if (!major || major < MIN_CHROMIUM) {
+      state.blocked = true;
+      renderTerminal(
+        "Zefira не может безопасно запуститься",
+        major
+          ? "Системный Android WebView слишком старый. Требуется версия 111 или новее; обнаружена версия " + major + ". Обновите Android System WebView или Chrome и откройте Zefira снова. Ваши записи при этом не удаляются."
+          : "Не удалось определить совместимую версию Android WebView. Обновите Android System WebView или Chrome и откройте Zefira снова. Ваши записи при этом не удаляются.",
+        major ? "WEBVIEW_TOO_OLD_" + major : "WEBVIEW_UNKNOWN"
+      );
+      return false;
+    }
+    return true;
+  }
+
+  if (!state.listenersInstalled) {
+    state.listenersInstalled = true;
+    window.addEventListener("aumnote:boot-ready", function () {
+      clearBootTimer();
+    });
+    window.addEventListener("aumnote:recovery-gate", function (event) {
+      if (!event || !event.detail || typeof event.detail.active !== "boolean") return;
+      state.recoveryGateActive = event.detail.active;
+      if (state.recoveryGateActive) clearBootTimer();
+      else if (state.moduleInserted) startBootTimer();
+    });
+
+    window.addEventListener("error", function (event) {
+      if (window.__AUMNOTE_APP_BOOTED__ === true || state.blocked) return;
+      var message = event && event.message ? String(event.message) : "JavaScript startup error";
+      renderTerminal("Zefira не удалось запустить", message, "BOOT_JS_ERROR");
+    });
+
+    window.addEventListener("unhandledrejection", function (event) {
+      if (window.__AUMNOTE_APP_BOOTED__ === true || state.blocked) return;
+      var reason = event && event.reason;
+      var message = reason && reason.message ? String(reason.message) : String(reason || "Unhandled startup rejection");
+      renderTerminal("Zefira не удалось запустить", message, "BOOT_PROMISE_ERROR");
+    });
+  }
+
+  if (preflight) {
+    supportedRuntime();
+    return;
+  }
+
+  if (!entry) return;
+  if (state.blocked || !supportedRuntime()) return;
+
+  function startMainModule() {
+    if (state.terminal || state.blocked || window.__AUMNOTE_APP_BOOTED__ === true) return;
+    if (state.moduleInserted) return;
+
+    if (!document.body) {
+      if (!state.domReadyWaitInstalled) {
+        state.domReadyWaitInstalled = true;
+        document.addEventListener("DOMContentLoaded", function () {
+          state.domReadyWaitInstalled = false;
+          startMainModule();
+        }, { once: true });
+      }
+      return;
+    }
+
+    state.moduleInserted = true;
+    startBootTimer();
+
+    var moduleScript = document.createElement("script");
+    moduleScript.type = "module";
+    moduleScript.src = entry;
+    moduleScript.setAttribute("data-aumnote-main-module", "true");
+    moduleScript.onerror = function () {
+      renderTerminal("Zefira не удалось запустить", "Основной модуль приложения не загрузился.", "BOOT_MODULE_LOAD_ERROR");
+    };
+    document.body.appendChild(moduleScript);
+  }
+
+  startMainModule();
+})();

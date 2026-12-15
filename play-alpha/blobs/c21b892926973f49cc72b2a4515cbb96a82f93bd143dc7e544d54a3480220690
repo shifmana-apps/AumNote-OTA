@@ -1,0 +1,152 @@
+{
+  "version": "r14.4-gw-d2-approved-source-contract-v2",
+  "created": "2026-09-20",
+  "runtimePolicy": {
+    "networkAtRuntime": false,
+    "localBytesRequiredBeforeVisualCertification": true,
+    "generatedOrAIPlanetImagesAllowed": false,
+    "homeSkyRule": "naked-eye Goal Worlds must not render larger than ordinary stars; material detail appears only during approach/focus"
+  },
+  "primarySource": {
+    "name": "Solar System Scope Textures",
+    "sourcePage": "https://www.solarsystemscope.com/textures/",
+    "license": "CC BY 4.0",
+    "note": "2K equirectangular maps intended for 3D rendering; based on NASA imagery/elevation with tuned colour and filled gaps where needed."
+  },
+  "assets": [
+    {
+      "bodyId": "mercury",
+      "role": "albedo",
+      "localPath": "/assets/growth/goal-worlds/v2/2k_mercury.jpg",
+      "upstreamUrl": "https://www.solarsystemscope.com/textures/download/2k_mercury.jpg",
+      "status": "approved_source_pending_local_bytes",
+      "mirrorUrl": "https://www.simplespacedata.org/texture/solarsystemscope/mercury/latest/2k_mercury.jpg",
+      "archiveMirrorUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Solarsystemscope_texture_2k_mercury.jpg"
+    },
+    {
+      "bodyId": "venus",
+      "role": "visible_atmosphere",
+      "localPath": "/assets/growth/goal-worlds/v2/2k_venus_atmosphere.jpg",
+      "upstreamUrl": "https://www.solarsystemscope.com/textures/download/2k_venus_atmosphere.jpg",
+      "status": "approved_source_pending_local_bytes",
+      "mirrorUrl": "https://www.simplespacedata.org/texture/solarsystemscope/venus_atmosphere/latest/2k_venus_atmosphere.jpg",
+      "archiveMirrorUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Solarsystemscope_texture_2k_venus_atmosphere.jpg"
+    },
+    {
+      "bodyId": "mars",
+      "role": "albedo",
+      "localPath": "/assets/growth/goal-worlds/v2/2k_mars.jpg",
+      "upstreamUrl": "https://www.solarsystemscope.com/textures/download/2k_mars.jpg",
+      "status": "approved_source_pending_local_bytes",
+      "mirrorUrl": "https://www.simplespacedata.org/texture/solarsystemscope/mars/latest/2k_mars.jpg",
+      "archiveMirrorUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Solarsystemscope_texture_2k_mars.jpg"
+    },
+    {
+      "bodyId": "jupiter",
+      "role": "albedo",
+      "localPath": "/assets/growth/goal-worlds/v2/2k_jupiter.jpg",
+      "upstreamUrl": "https://www.solarsystemscope.com/textures/download/2k_jupiter.jpg",
+      "status": "approved_source_pending_local_bytes",
+      "mirrorUrl": "https://www.simplespacedata.org/texture/solarsystemscope/jupiter/latest/2k_jupiter.jpg",
+      "archiveMirrorUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Solarsystemscope_texture_2k_jupiter.jpg"
+    },
+    {
+      "bodyId": "saturn",
+      "role": "albedo",
+      "localPath": "/assets/growth/goal-worlds/v2/2k_saturn.jpg",
+      "upstreamUrl": "https://www.solarsystemscope.com/textures/download/2k_saturn.jpg",
+      "status": "approved_source_pending_local_bytes",
+      "mirrorUrl": "https://www.simplespacedata.org/texture/solarsystemscope/saturn/latest/2k_saturn.jpg",
+      "archiveMirrorUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Solarsystemscope_texture_2k_saturn.jpg"
+    },
+    {
+      "bodyId": "saturn",
+      "role": "ringAlpha",
+      "localPath": "/assets/growth/goal-worlds/v2/2k_saturn_ring_alpha.png",
+      "upstreamUrl": "https://www.solarsystemscope.com/textures/download/2k_saturn_ring_alpha.png",
+      "status": "approved_source_pending_local_bytes",
+      "mirrorUrl": "https://www.simplespacedata.org/texture/solarsystemscope/saturn_ring_alpha/latest/2k_saturn_ring_alpha.png",
+      "archiveMirrorUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Solarsystemscope_texture_2k_saturn_ring_alpha.png"
+    },
+    {
+      "bodyId": "uranus",
+      "role": "albedo",
+      "localPath": "/assets/growth/goal-worlds/v2/2k_uranus.jpg",
+      "upstreamUrl": "https://www.solarsystemscope.com/textures/download/2k_uranus.jpg",
+      "status": "approved_source_pending_local_bytes",
+      "mirrorUrl": "https://www.simplespacedata.org/texture/solarsystemscope/uranus/latest/2k_uranus.jpg",
+      "archiveMirrorUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Solarsystemscope_texture_2k_uranus.jpg"
+    },
+    {
+      "bodyId": "neptune",
+      "role": "albedo",
+      "localPath": "/assets/growth/goal-worlds/v2/2k_neptune.jpg",
+      "upstreamUrl": "https://www.solarsystemscope.com/textures/download/2k_neptune.jpg",
+      "status": "approved_source_pending_local_bytes",
+      "mirrorUrl": "https://www.simplespacedata.org/texture/solarsystemscope/neptune/latest/2k_neptune.jpg",
+      "archiveMirrorUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Solarsystemscope_texture_2k_neptune.jpg"
+    },
+    {
+      "bodyId": "ceres",
+      "role": "albedo",
+      "localPath": "/assets/growth/goal-worlds/v2/2k_ceres_fictional.jpg",
+      "upstreamUrl": "https://www.solarsystemscope.com/textures/download/2k_ceres_fictional.jpg",
+      "status": "approved_source_pending_local_bytes",
+      "representation": "artistic_impression",
+      "mirrorUrl": "https://www.simplespacedata.org/texture/solarsystemscope/ceres_fictional/latest/2k_ceres_fictional.jpg",
+      "archiveMirrorUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Solarsystemscope_texture_2k_ceres_fictional.jpg"
+    },
+    {
+      "bodyId": "haumea",
+      "role": "albedo",
+      "localPath": "/assets/growth/goal-worlds/v2/2k_haumea_fictional.jpg",
+      "upstreamUrl": "https://www.solarsystemscope.com/textures/download/2k_haumea_fictional.jpg",
+      "status": "approved_source_pending_local_bytes",
+      "representation": "artistic_impression",
+      "mirrorUrl": "https://www.simplespacedata.org/texture/solarsystemscope/haumea_fictional/latest/2k_haumea_fictional.jpg",
+      "archiveMirrorUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Solarsystemscope_texture_2k_haumea_fictional.jpg"
+    },
+    {
+      "bodyId": "makemake",
+      "role": "albedo",
+      "localPath": "/assets/growth/goal-worlds/v2/2k_makemake_fictional.jpg",
+      "upstreamUrl": "https://www.solarsystemscope.com/textures/download/2k_makemake_fictional.jpg",
+      "status": "approved_source_pending_local_bytes",
+      "representation": "artistic_impression",
+      "mirrorUrl": "https://www.simplespacedata.org/texture/solarsystemscope/makemake_fictional/latest/2k_makemake_fictional.jpg",
+      "archiveMirrorUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Solarsystemscope_texture_2k_makemake_fictional.jpg"
+    },
+    {
+      "bodyId": "eris",
+      "role": "albedo",
+      "localPath": "/assets/growth/goal-worlds/v2/2k_eris_fictional.jpg",
+      "upstreamUrl": "https://www.solarsystemscope.com/textures/download/2k_eris_fictional.jpg",
+      "status": "approved_source_pending_local_bytes",
+      "representation": "artistic_impression",
+      "mirrorUrl": "https://www.simplespacedata.org/texture/solarsystemscope/eris_fictional/latest/2k_eris_fictional.jpg",
+      "archiveMirrorUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Solarsystemscope_texture_2k_eris_fictional.jpg"
+    },
+    {
+      "bodyId": "pluto",
+      "role": "albedo",
+      "localPath": "/assets/growth/goal-worlds/v2/pluto_nasa_new_horizons_color_1920.jpg",
+      "upstreamUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/p/l/pluto_color_mapmosaic.jpg?crop=faces%2Cfocalpoint&fit=clip&h=960&w=1920",
+      "sourcePage": "https://science.nasa.gov/resource/pluto-global-color-map/",
+      "license": "NASA/JHUAPL/SwRI media; NASA source credit required",
+      "status": "approved_source_pending_local_bytes",
+      "note": "New Horizons global color mosaic; replaces the rejected fictional legacy JPL texture."
+    },
+    {
+      "bodyId": "chiron",
+      "role": "unresolved_reference",
+      "status": "neutral_runtime_reference_only",
+      "note": "No trustworthy resolved global surface map exists. Do not project the Hubble reference onto the sphere; render Chiron with a neutral unresolved physical material.",
+      "representation": "unresolved_observation_reference",
+      "referenceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/2060%20Chiron.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2060_Chiron.jpg",
+      "license": "Public domain NASA/Hubble material; source credit required",
+      "localReferencePath": "/assets/growth/goal-worlds/reference/chiron_hubble_1996_reference.jpg"
+    }
+  ],
+  "attribution": "Planet textures: Solar System Scope / INOVE, CC BY 4.0. Pluto: NASA/JHUAPL/SwRI New Horizons. Chiron: Hubble/Karen Meech observation reference only; runtime remains neutral-unresolved."
+}

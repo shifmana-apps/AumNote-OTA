@@ -1,0 +1,1 @@
+import{r as t}from"./interaction-journal-DGMdEQSu.js";const s=typeof window<"u"?t.useLayoutEffect:t.useEffect;function u(){s(()=>{const e=document.documentElement;return e.classList.add("wallpaper-muted"),()=>e.classList.remove("wallpaper-muted")},[])}export{u};

@@ -1,0 +1,28 @@
+{
+  "version": "aumnote-growth-scene-geometry-v3",
+  "canvas": {
+    "width": 941,
+    "height": 1672
+  },
+  "skyDomainMaskUrl": "/growth/real-sky/aumnote-growth-sky-domain-mask-v3.png",
+  "permanentForegroundMaskUrl": "/growth/real-sky/aumnote-growth-permanent-foreground-mask-v3.png",
+  "permanentForegroundUrl": "/growth/real-sky/aumnote-growth-permanent-foreground-v3.png",
+  "precisionTreeAlphaUrl": "/growth/real-sky/aumnote-growth-precision-tree-alpha-v3.png",
+  "precisionTreeBlockerUrl": "/growth/real-sky/aumnote-growth-precision-tree-blocker-v3.png",
+  "treeVisibleStarMaskUrl": "/growth/real-sky/aumnote-growth-tree-visible-star-mask-v3.png",
+  "treeInteractionZoneUrl": "/growth/real-sky/aumnote-growth-tree-interaction-zone-v3.png",
+  "treeLargeGapCoreMaskUrl": "/growth/real-sky/aumnote-growth-tree-large-gap-core-mask-v3.png",
+  "rules": {
+    "starsExistOnlyInsideSkyDomain": true,
+    "permanentForegroundHasNoTreeRootHole": true,
+    "cloudsAreIndependentFromTreeToggle": true,
+    "treeVisibleStarsRequireFullClearance": true,
+    "microFoliagePorosityIsNotAStarWindow": true
+  },
+  "sourceSha256": {
+    "master": "3bdfc58f1a635991b5d8990067e4b58f51f39c0de5a347bf7bf1d47524fe7720",
+    "base": "02c34f6cc46bb8c40580d7a8b81b64815aef9b84dc2fd21995126aca8807fb39",
+    "oldTreeAlpha": "90140905bff53386a9489a5962d15b504e6cb3cdb6f9e3771927a393ef2f8059",
+    "skylineControl": "aa91ac6731359aefd61192f70fb06db0f30d9a445946baf4dbacc3de0d1a4977"
+  }
+}

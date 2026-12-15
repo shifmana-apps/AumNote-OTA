@@ -1,0 +1,421 @@
+import {comicBirthPayload,displayBirthDate} from './birth-input.mjs';
+import {MOOD_EMOJIS} from './mood-options.mjs';
+import {illustratedUiForScene,illustratedNoticeKey} from './illustrated-ui.mjs';
+import {canOpenApplication} from './scene-contract.mjs';
+import {createComicKalimba} from './kalimba-progress.mjs';
+
+const icon=(on)=>on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>';
+const make=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
+const button=(cls,text,fn)=>{const node=make('button',cls,text);node.type='button';node.addEventListener('click',fn);return node;};
+const defaultState=()=>({version:2,page:0,displayName:'',selectedAbodeId:null,zodiacId:null,zodiacAnswer:null,startRoute:null,highestAudioScene:0,completedActions:{},initialCardLevel:null,birthData:{},widgetDecision:null});
+
+/** Presentation only. Durable writes and native actions belong to the parent adapter. */
+export function mountComicReader(root,{scenes,zodiac,abodes,catalog,language='ru',state:initial={},replay=false,onProgress=()=>{},onAction=async()=>{throw Error('action_unavailable');},onOpenApplication=()=>{},onClose=()=>{}}){
+ const review=false;
+ let state={...defaultState(),...initial},page=state.page,world=abodes.findIndex(a=>a.id===state.selectedAbodeId);
+ if(world<0)world=Math.max(0,abodes.findIndex(a=>a.order===27));
+ let disposed=false,busy=false,finishing=false,dialogueRead=false,fallback=[],allLines=[],inspect=false,modal=null,lastFocus=null,placementFrame=0;
+ let draft={...state.birthData},name=state.displayName??'',mood=state.initialCardLevel??state.draftMood??null;
+ let birthEditing=false,birthCandidates=[],searchVersion=0,searchTimer;
+ const t=key=>catalog[key]??key;
+ const named=text=>text.replace(/[!.]+$/u,'')+(name.trim()?', '+name.trim():'')+'!';
+ const header=make('header','comic-header'),brand=make('span','comic-brand','Zefira'),count=make('span','comic-count');
+ const sound=button('comic-icon','',()=>{const enabled=!audio.getSnapshot().enabled;audio.setEnabled(enabled);state.muted=!enabled;save();if(enabled)void audio.play(page,{gesture:true});});sound.setAttribute('aria-label',t('audio.off'));
+ const exit=button('comic-exit',t('nav.skip'),()=>openApp());exit.hidden=true;
+ header.append(brand,count,exit,sound);
+ if(replay){const close=button('comic-icon','×',onClose);close.dataset.replayClose='true';close.setAttribute('aria-label',t('nav.closeTour'));header.append(close);}
+ const progress=make('div','comic-progress'),fill=make('div','comic-progress-fill');progress.append(fill);progress.setAttribute('role','progressbar');progress.setAttribute('aria-label',t('a11y.introduction'));progress.setAttribute('aria-valuemin','1');progress.setAttribute('aria-valuemax',String(scenes.length));
+ const stage=make('section','comic-stage'),inner=make('div','comic-stage-inner'),figure=make('figure','comic-figure');const narrative=make('div','comic-narrative');narrative.hidden=true;inner.append(figure,narrative);stage.append(inner);
+ const hint=make('div','comic-overflow-hint','⌄ '+t('page.more'));hint.hidden=true;stage.append(hint);
+ const dock=make('section','comic-dock');dock.setAttribute('aria-label',t('a11y.pageActions'));
+ const status=make('p','comic-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ const footer=make('footer','comic-footer'),back=button('comic-back','‹',backStep),next=button('comic-next',t('nav.next'),()=>forward());back.setAttribute('aria-label',t('nav.back'));footer.append(back,next);
+ root.replaceChildren(header,progress,stage,dock,status,footer);root.lang=language;root.setAttribute('aria-label',t('a11y.introduction'));root.dataset.review=String(review);
+ const audio=createComicKalimba({onState:value=>{sound.innerHTML=icon(value.enabled);sound.setAttribute('aria-pressed',String(value.enabled));sound.setAttribute('aria-label',value.enabled?t('audio.off'):t('audio.on'));sound.dataset.state=value.state;}});
+ sound.innerHTML=icon(true);sound.setAttribute('aria-pressed','true');audio.restore(state.highestAudioScene??page);if(state.muted)audio.setEnabled(false);
+ const save=()=>{state.draftMood=mood;state.page=page;state.displayName=name;state.highestAudioScene=audio.getSnapshot().highest;onProgress({...state});};
+ const selected=()=>abodes.find(a=>a.id===state.selectedAbodeId);
+ const sign=()=>zodiac.find(z=>z.id===state.zodiacId)??(review?zodiac[8]:null);
+ function field(label,value,onInput,{placeholder='',inputMode='text',type='text',name:fieldName=''}={}){
+  const wrapper=make('label','',label),input=make('input');input.type=type;input.value=value??'';input.placeholder=placeholder;input.inputMode=inputMode;if(fieldName)input.name=fieldName;
+  input.addEventListener('input',()=>{onInput(input.value);});input.addEventListener('keydown',event=>{
+   if(event.isComposing||event.key!=='Enter')return;
+   if(fieldName==='birthDate'||fieldName==='birthPlace'){
+    event.preventDefault();dock.querySelector(fieldName==='birthDate'?'[name=birthPlace]':'[name=birthTime]')?.focus();return;
+   }
+   if(!next.disabled&&!next.hidden){event.preventDefault();input.blur();void forward();}
+  });
+  wrapper.append(input);return wrapper;
+ }
+ function googleConnected(){
+  return state.completedActions.googleSignIn===true;
+ }
+ async function connectGoogle(){
+  if(busy||finishing||disposed)return;
+  if(await act('googleSignIn')&&googleConnected()&&page===1)go(2);
+ }
+ function actionReady(){
+  if(review)return true;
+  const id=scenes[page].id;
+  if(id==='p01')return Boolean(name.trim());
+  if(id==='p02')return true;
+  if(id==='p03')return Boolean(state.initialCardId);
+  if(id==='p04')return Boolean(state.completedActions.saveBirthData&&state.zodiacId);
+  if(id==='p05')return Boolean(sign()?.answers.some(a=>a.id===state.zodiacAnswer));
+  if(id==='p07')return Boolean(state.selectedAbodeId);
+  if(id==='p09')return ['installed','deferred','unsupported'].includes(state.widgetDecision);
+  if(id==='p10')return ['emotions','trustedChat'].includes(state.startRoute);
+  return true;
+ }
+ function syncNavigation(){
+  const locked=busy||finishing;
+  back.disabled=page===0||locked;for(const trial of footer.querySelectorAll('[data-trial]'))trial.disabled=locked;next.disabled=locked||(!review&&((page===0&&!name.trim())||(page===9&&!state.startRoute)));
+  next.hidden=!review&&((page===3&&!birthEditing&&!state.completedActions.saveBirthData)||(page===8&&state.widgetDecision!=='installed')||(page===4&&!state.zodiacAnswer));
+  for(const b of root.querySelectorAll('.comic-dock button,.comic-google-target,.comic-widget-screen'))b.disabled=locked||(b.dataset.illustratedKey==='widget.add'&&state.widgetDecision==='installed');
+  next.textContent=page===1&&!googleConnected()?t('account.skip'):page===3&&birthEditing?t('birth.submit'):page===2&&(!state.initialCardId||mood!==state.initialCardLevel)?t('card.saveMood'):page===5?t('nav.view'):page===6?t('gallery.recognize'):page===scenes.length-1?t('nav.openApp'):page===9?t('nav.continueTour'):t('nav.next');
+  next.classList.toggle('account-skip',page===1&&!googleConnected());
+  exit.hidden=review||page<=9||page===scenes.length-1||!canOpenApplication(scenes[page].id,state);
+  exit.disabled=locked;
+  for(const field of dock.querySelectorAll('input'))field.disabled=locked||(field.type==='range'&&Boolean(state.initialCardId));
+ }
+ async function act(action,payload={}){
+  if(busy||finishing)return null;
+  if(review){status.textContent=t('status.previewOnly');return null;}
+  busy=true;status.textContent='';syncNavigation();
+  try{
+   const result=await onAction(action,payload,{...state});
+   if(disposed)return null;
+   if(result?.ok===false&&/_cancelled$/.test(result.error??''))return null;
+   if(!result||result.ok!==true)throw Error('action_not_confirmed');
+   // Parent returns the validated authoritative state delta, never a drawn success.
+   if(action==='searchBirthPlaces')return result;
+   state={...state,...result.state};
+   // Route selection is already persisted by the host. Only explicit navigation advances the page.
+   if(action!=='chooseStartRoute')save();
+   render();return result;
+  }catch{if(!disposed)status.textContent=t(action==='googleSignIn'?'account.failed':'status.actionError');return null;}
+  finally{busy=false;if(!disposed)syncNavigation();}
+ }
+ function openApp(){
+  if(busy||finishing)return;
+  if(review){onClose();return;}
+  if(page!==scenes.length-1&&!canOpenApplication(scenes[page].id,state))return;
+  finishing=true;syncNavigation();audio.stop();onOpenApplication({...state});
+ }
+ async function selectStartRoute(route){
+  if(busy||finishing||state.startRoute===route)return;
+  if(review){state.startRoute=route;render();return;}
+  await act('chooseStartRoute',{route});
+ }
+ function closeDialogue(){if(!modal)return;modal.remove();modal=null;dialogueRead=true;lastFocus?.focus();}
+ function openDialogue({illustration=false}={}){
+  illustration=illustration||illustratedUiForScene(scenes[page].id).length>0;
+  if(modal)return;lastFocus=document.activeElement;
+  modal=make('section','comic-dialogue');modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label',t(illustration?'illustrated.title':'a11y.dialogue'));if(illustration)modal.dataset.illustrationGuide='true';
+  const card=make('div','comic-dialogue-card'),head=make('div','comic-dialogue-head');const close=button('comic-icon','×',closeDialogue);close.setAttribute('aria-label',t('a11y.closeDialogue'));head.append(make('h2','',t(illustration?'illustrated.title':'dialogue.museName')),close);
+  const text=make('div','comic-dialogue-text');text.tabIndex=0;
+  allLines.forEach(line=>text.append(make('p','',line)));
+  if(illustration){
+   text.append(make('p','comic-example-note',t(illustratedNoticeKey(scenes[page].id))));
+   const labels=make('ol','comic-illustration-labels');
+   for(const [index,item] of illustratedUiForScene(scenes[page].id).entries()){
+    const row=make('li','comic-illustration-label');row.append(make('span','comic-callout-number',String(index+1)),make('span','',t(item.key)));labels.append(row);
+   }
+   text.append(labels);
+  }
+  const done=button('comic-dialogue-continue',t('nav.continue'),closeDialogue);card.append(head,text,done);modal.append(card);root.append(modal);done.focus();
+  modal.addEventListener('keydown',event=>{
+   if(event.key==='Escape'){event.preventDefault();closeDialogue();}
+   if(event.key==='Tab'){const controls=[...modal.querySelectorAll('button,[tabindex="0"]')];const first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}
+  });
+ }
+ function openBirth(){birthEditing=true;birthCandidates=[];if(!draft.date)draft={...state.birthData};render();stage.scrollTop=0;}
+ async function submitBirth(zodiacId){
+  let profile;try{profile=comicBirthPayload(draft);}catch(error){const [target,msg]=error.message==='birth_place'?['birthPlace','birth.placeError']:error.message==='birth_time'?['birthTime','birth.timeError']:['birthDate','birth.dateError'];
+   const el=dock.querySelector('[name='+target+']');status.textContent=t(msg);
+   el?.setAttribute('aria-invalid','true');el?.focus();return false;}
+  const result=await act('saveBirthData',{profile,...(zodiacId?{zodiacId}:{})});
+  if(result?.candidates){birthCandidates=result.candidates;render();return false;}
+  if(result?.state?.completedActions?.saveBirthData){birthEditing=false;birthCandidates=[];draft={...state.birthData};render();return true;}return false;
+ }
+ function renderBirth(){
+  if(!birthEditing){dock.append(button('comic-choice',(state.completedActions.saveBirthData&&displayBirthDate(state.birthData.date))||t('birth.enter'),openBirth));return;}
+  const editor=make('div','comic-birth-editor'),head=make('div','comic-birth-head');
+  head.append(make('strong','',t(birthCandidates.length?'birth.chooseSign':'birth.title')),button('comic-birth-close','×',()=>{if(busy)return;birthEditing=false;birthCandidates=[];searchVersion++;clearTimeout(searchTimer);render();}));head.querySelector('button').setAttribute('aria-label',t('nav.back'));editor.append(head);
+  if(birthCandidates.length){for(const signId of birthCandidates)editor.append(button('comic-choice',t('sign.'+signId),async()=>{if(await submitBirth(signId))go(4);}));dock.append(editor);return;}
+  const date=field(t('field.birthDate'),displayBirthDate(draft.date),v=>{draft.date=v;status.textContent='';},{name:'birthDate',inputMode:'numeric',placeholder:t('birth.dateFormat')});
+  const time=field(t('birth.optionalTime'),draft.time??'',v=>{draft.time=v;status.textContent='';},{name:'birthTime',inputMode:'numeric',placeholder:'HH:MM'});
+  const day=date.querySelector('input'),clock=time.querySelector('input');
+  day.maxLength=12;clock.maxLength=5;day.enterKeyHint='next';clock.enterKeyHint='done';
+  const formatDate=()=>{const v=day.value.trim();if(/^\d{8}$/.test(v))draft.date=day.value=v.slice(0,2)+'.'+v.slice(2,4)+'.'+v.slice(4);};
+  const formatTime=()=>{const v=clock.value.trim();if(/^\d{3,4}$/.test(v))draft.time=clock.value=v.slice(0,-2).padStart(2,'0')+':'+v.slice(-2);};
+  day.addEventListener('input',formatDate);
+  clock.addEventListener('input',()=>{if(clock.value.length===4)formatTime();});
+  clock.addEventListener('blur',formatTime);
+  const matches=make('div','comic-birth-matches');matches.setAttribute('role','group');matches.setAttribute('aria-label',t('field.birthPlace'));
+  const place=field(t('field.birthPlace'),draft.place??'',query=>{
+   draft.place=query;draft.timezone='';birthCandidates=[];status.textContent='';const version=++searchVersion;clearTimeout(searchTimer);matches.replaceChildren();
+   if(query.trim().length<2)return;
+   searchTimer=setTimeout(async()=>{
+    try{const result=await onAction('searchBirthPlaces',{query,language},{...state});if(disposed||version!==searchVersion||!matches.isConnected)return;
+     for(const match of (result.matches??[]).slice(0,3)){
+      if(typeof match.label!=='string'||typeof match.timeZone!=='string')continue;
+      matches.append(button('comic-birth-match',match.label,()=>{if(version!==searchVersion)return;status.textContent='';place.querySelector('input').removeAttribute('aria-invalid');draft.place=match.label;draft.timezone=match.timeZone;place.querySelector('input').value=match.label;matches.replaceChildren();searchVersion++;}));
+     }
+    }catch{if(version===searchVersion&&matches.isConnected)matches.replaceChildren(make('p','',t('birth.cityLater')));}
+   },350);
+  },{name:'birthPlace',placeholder:t('birth.placeHint')});place.querySelector('input').maxLength=160;place.querySelector('input').autocomplete='off';
+  const city=place.querySelector('input');
+  day.required=city.required=true;city.enterKeyHint='next';
+  for(const el of [day,clock,city])el.addEventListener('input',()=>el.removeAttribute('aria-invalid'));
+  const hint=make('p','birth-hint',t('card.timeHint'));
+  editor.append(hint,date,place,matches,time);dock.append(editor);
+ }
+ async function forward(){
+  if(busy||finishing)return;
+  if(!review&&page===3&&(birthEditing||!state.completedActions.saveBirthData)){if(!birthEditing){openBirth();return;}if(!await submitBirth())return;}
+  // All dialogue is visible in the scene; Next never opens an explanatory stop.
+  if(page===6){const row=abodes[world];if(review){state.selectedAbodeId=row.id;go(7);return;}if(await act('selectAbode',{abodeId:row.id}))go(7);return;}
+  if(page===2&&!review&&(!state.initialCardId||mood!==state.initialCardLevel)){
+   if(mood===null){status.textContent=t('card.needMood');dock.querySelector('input[type=range]')?.focus();return;}
+   const submitted=mood;
+   if(!await act('saveInitialEmotionCard',{level:mood,text:''})||!state.initialCardId)return;
+   if(state.initialCardLevel!=null&&state.initialCardLevel!==submitted){
+    mood=state.initialCardLevel;render();
+    status.textContent=t('card.alreadySaved');return;
+   }
+  }
+  if(page===8&&!review&&!state.widgetDecision){await chooseWidget('deferWidget');return;}
+  if(page===0&&!review&&!name.trim()){dock.querySelector('input')?.focus();return;}
+  if(page===0&&!review&&!state.completedActions.saveName){const result=await act('saveName',{displayName:name.trim()});if(!result)return;name=state.displayName;}
+  if(page===1&&!review&&!googleConnected()&&!await act('skipGoogle'))return;
+  if(page===9&&!review&&!state.startRoute){status.textContent=t('comic.p10.line1');return;}
+  if(!actionReady()){status.textContent=t('status.completeStep');dock.querySelector('input,button')?.focus();return;}
+  if(page===scenes.length-1){openApp();return;}go(page+1);
+ }
+ function backStep(){
+  if(birthEditing){birthEditing=false;birthCandidates=[];searchVersion++;clearTimeout(searchTimer);status.textContent='';render();return;}
+  go(page-1);
+ }
+ function go(index){
+  if(index<0||index>=scenes.length||busy||finishing)return;
+  if(!review&&index===4&&!state.zodiacId)index=page===5?3:5;
+  if(index===6&&state.selectedAbodeId)world=Math.max(0,abodes.findIndex(a=>a.id===state.selectedAbodeId));
+  closeDialogue();birthEditing=false;birthCandidates=[];searchVersion++;clearTimeout(searchTimer);page=index;dialogueRead=false;inspect=false;status.textContent='';render();void audio.play(page,{gesture:true});save();
+ }
+ function pageLines(){
+  const id=scenes[page].id;
+  if(id==='p01')return [t('comic.p01.line1'),t('comic.p01.line2')];
+  if(id==='p02')return [named(t('comic.p02.line1')),t(googleConnected()?'account.connected':'comic.p02.line2')];
+  if(id==='p03')return [t('comic.p03.line1'),t('comic.p03.line2')];
+  if(id==='p04')return birthEditing?[]:[t('comic.p04.line1'),t('comic.p04.line2')];
+  if(id==='p05'){
+   const branch=sign();
+   if(!branch)return [t('status.missingBirth')];
+   const answer=branch.answers.find(a=>a.id===state.zodiacAnswer);
+   const prompt=t(branch.guessKey);
+   return answer?['«'+t(answer.answerKey)+'»',t(answer.replyKey)]:[prompt];
+  }
+  if(id==='p07')return [];
+  if(id==='p08'){
+   const row=selected()||abodes[0];
+   return [t(row.titleKey),t(row.replyKey)];
+  }
+  if(id==='p13')return [t('comic.p13.line1')];
+  if(id==='p18'&&(!state.initialCardId||!Number.isInteger(state.initialCardLevel)))return [t('card.diaryExample'),t('comic.p18.line2')];
+  if(id==='p22')return [named(t('card.ended')),...(selected()?[t(selected().titleKey)]:[])];
+  return scenes[page].textKeys.slice(0,['p06','p09','p10','p11','p14','p15','p17','p18','p19','p20','p21'].includes(id)?2:1).map(t);
+ }
+ function artwork(){
+  const scene=scenes[page];if(scene.id==='p05')return sign()?.image;
+  if(scene.id==='p07')return abodes[world]?.image;
+  return scene.image;
+ }
+ // Illustrated scenes use whole square plates. The gallery preserves the tall paintings.
+ function updatePlacement(){
+  if(disposed||!stage.clientWidth)return;
+  const id=scenes[page].id,keyboard=root.contains(document.activeElement)&&document.activeElement?.matches('input:not([type=range]),textarea');
+  const available=stage.clientHeight,wide=stage.clientWidth;
+  stage.style.setProperty('--stage-height',available+'px');
+  const gallery=id==='p07';
+  const spread=window.matchMedia('(min-width:700px) and (orientation:landscape)').matches&&!gallery;
+  const fit=spread?Math.max(150,available-12):Math.max(260,window.innerHeight-330);
+  const stable=(keyboard&&document.activeElement.type!=='range')||root.dataset.keyboardLayout==='true'&&window.innerHeight<490;
+  root.dataset.keyboardLayout=String(Boolean(keyboard));
+  const maxWidth=Math.min(680,spread?wide/2-12:Math.max(0,wide-16));
+  const w=gallery?wide:Math.min(maxWidth,Math.max(Math.min(maxWidth,168),fit));
+  if(!stable||figure.dataset.page!==id||!figure.style.width)figure.style.width=w+'px';
+  figure.dataset.page=id;
+  figure.style.height=gallery?available+'px':figure.style.width;
+  figure.style.aspectRatio=gallery?'auto':'1 / 1';
+  if(keyboard&&document.activeElement.matches('input:not([type=range])')){
+   const focused=document.activeElement;
+   requestAnimationFrame(()=>{if(focused===document.activeElement)focused.scrollIntoView({block:'nearest'});});
+  }
+  requestAnimationFrame(scroll);
+ }
+ function renderLines(){
+  narrative.hidden=!allLines.length;
+  allLines.forEach((line,i)=>narrative.append(make('p',i?'comic-detail':'comic-lead',line)));
+  const id=scenes[page].id;
+  if(id==='p22'&&selected()){
+   const thumb=make('img','comic-final-abode');thumb.alt=t(selected().titleKey);thumb.src=selected().image;
+   const title=narrative.querySelector('.comic-detail');
+   title.textContent=t('final.world')+' — «'+t(selected().titleKey)+'»';
+   const intro=make('div','abode-summary');intro.append(thumb,title);
+   intro.append(make('p','abode-use',t('comic.p22.line2')));
+   narrative.append(intro);
+  }
+  if(id==='p08'&&!selected())narrative.prepend(make('small','comic-example-tag',t('card.sampleAbode')));
+  if(['p18','p22'].includes(id)&&!birthEditing&&state.initialCardId&&Number.isInteger(state.initialCardLevel)){
+   const record=make('div','comic-first-record');
+   const key=state.initialCardLevel;
+   const title=make('strong','',MOOD_EMOJIS[key]+' '+t('mood.'+key));
+   const meta=make('span','entry-meta',t('card.note'));
+   if(state.entryTime)meta.append(' · '+state.entryTime);
+   record.append(meta,title);
+   if(id==='p22')narrative.append(record);else narrative.prepend(record);
+  }
+ }
+ function touch(){
+  if(busy||finishing)return;
+  figure.classList.remove('touched');void figure.offsetWidth;figure.classList.add('touched');
+  narrative.querySelector('.comic-lead').textContent=t('action.togetherDone');
+  const repeat=dock.querySelector('.touch-action');repeat.textContent=t('card.retry');
+ }
+ async function chooseWidget(action){
+  if(busy||finishing)return;
+  if(await act(action)&&page===8&&['deferred','installed'].includes(state.widgetDecision))go(9);
+ }
+ function renderDock(){
+  const id=scenes[page].id;
+  if(id==='p01'){dock.append(field('',name,value=>{name=value;state.completedActions={...state.completedActions,saveName:false};syncNavigation();save();},{name:'displayName',placeholder:t('field.name')}));dock.querySelector('input').setAttribute('aria-label',t('field.name'));dock.querySelector('input').autocomplete='given-name';dock.querySelector('input').maxLength=80;}
+  if(id==='p02'&&!googleConnected()){
+   const login=button('comic-choice sign-google',t('action.google'),connectGoogle);
+   dock.append(login);
+  }
+  if(id==='p03'){
+   const label=make('label','comic-mood-control'),value=make('output','comic-mood-value');value.setAttribute('aria-live','polite');
+   const range=make('input');range.type='range';range.min='0';range.max='16';range.step='1';range.value=String(mood??8);range.disabled=Boolean(state.initialCardId);range.setAttribute('aria-label',t('card.state'));
+   const showMood=()=>{
+    label.dataset.unset=String(mood===null);
+    value.textContent=mood===null?t('card.chooseMood'):MOOD_EMOJIS[mood]+' '+t('mood.'+mood);
+    range.setAttribute('aria-valuetext',value.textContent);
+    figure.dataset.awake=String(mood!==null);
+   };
+   const mark=()=>{if(range.disabled||busy)return;mood=Number(range.value);status.textContent='';showMood();save();syncNavigation();};
+   range.addEventListener('input',mark);range.addEventListener('click',mark);
+   // Touching the thumb at its initial value fires neither input nor click in Android Chromium.
+   range.addEventListener('pointerup',event=>{
+    if(event.isPrimary&&event.pointerType!=='mouse'&&mood===null)mark();
+   });
+   range.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();mark();}});
+   showMood();label.append(value,range);
+   dock.append(label);
+  }
+  if(id==='p04'){
+   renderBirth();
+   if(!birthEditing&&!state.completedActions.saveBirthData){
+    const links=make('div','birth-options');
+    links.append(button('example',t('sign.skip'),async()=>{if(review||await act('skipBirth'))go(5);}));
+    dock.append(links);
+   }
+  }
+  if(id==='p05'){
+   const branch=sign();
+   if(branch?.answers.some(a=>a.id===state.zodiacAnswer)){
+    dock.append(button('comic-choice comic-other',t('zodiac.again'),()=>{state.zodiacAnswer=null;save();render();}));
+    narrative.setAttribute('aria-live','polite');
+   }else if(branch){const choices=make('div','comic-choices');for(const answer of branch.answers){const b=button('comic-choice',t(answer.answerKey),()=>{state.zodiacAnswer=answer.id;dialogueRead=false;save();render();});b.setAttribute('aria-pressed',String(state.zodiacAnswer===answer.id));choices.append(b);}dock.append(choices);}
+  }
+  if(id==='p07'){
+   const row=abodes[world],nav=make('div','comic-gallery-controls');
+   const prev=button('comic-icon','‹',()=>browseWorld(-1)),after=button('comic-icon','›',()=>browseWorld(1));prev.setAttribute('aria-label',t('gallery.previous'));after.setAttribute('aria-label',t('gallery.next'));
+   nav.append(prev,make('span','comic-gallery-count',`${world+1} / 34`),after);figure.append(nav);
+   if(!inspect){const caption=make('figcaption','comic-gallery-caption');caption.append(make('h2','comic-gallery-title',t(row.titleKey)),make('p','comic-gallery-meaning',t(row.meaningKey)));figure.append(caption);}
+  }
+  if(id==='p09'&&state.widgetDecision==='installed')status.textContent=t('widget.success');
+  if(id==='p09'&&state.widgetDecision!=='installed'){
+   const screen=button('comic-widget-screen','',()=>chooseWidget('requestWidgetPin'));
+   screen.dataset.illustratedKey='widget.add';
+   screen.setAttribute('aria-label',t('widget.add'));figure.append(screen);
+   const b=button('comic-choice',t('widget.add'),()=>chooseWidget('requestWidgetPin'));b.dataset.illustratedKey='widget.add';dock.append(b,button('comic-choice',t('widget.later'),()=>chooseWidget('deferWidget')));
+
+   if(state.widgetDecision==='pending-system')status.textContent=t('widget.pending');
+   else if(state.widgetDecision==='not-added')status.textContent=t('widget.notAdded');
+   else if(state.widgetDecision==='unsupported')status.textContent=t('widget.unsupported');
+
+  }
+  if(id==='p13'){
+   const target=button('touch-target','',touch);target.setAttribute('aria-label',t('action.together'));
+   figure.append(target,make('span','glow-heart','♥'));
+   dock.append(button('comic-choice touch-action',t('card.showTouch'),touch));
+  }
+  if(id==='p10'){
+   const choices=make('div','comic-choices');
+   for(const [route,key] of [['emotions','nav.openDiary'],['trustedChat','nav.openClosePeople']]){
+    const choice=button('comic-choice',t(key),()=>void selectStartRoute(route));
+    choice.dataset.startRoute=route;choice.setAttribute('aria-pressed',String(state.startRoute===route));choices.append(choice);
+   }
+   dock.append(choices);
+  }
+  root.dataset.birthEditing=String(id==='p04'&&birthEditing);
+  dock.dataset.forScene=id;
+  if(['p01','p02','p03','p04','p05','p09','p10','p13','p17'].includes(id))inner.append(dock);
+  else root.insertBefore(dock,status);
+ }
+ function browseWorld(delta){world=(world+delta+abodes.length)%abodes.length;render();}
+ function render(){
+  if(disposed)return;
+  count.textContent=`${page+1} / ${scenes.length}`;fill.style.width=`${(page+1)/scenes.length*100}%`;progress.setAttribute('aria-valuenow',String(page+1));back.disabled=page===0;
+  root.dataset.scene=scenes[page].id;figure.dataset.kind=scenes[page].renderMode;stage.dataset.inspect=String(inspect);footer.querySelectorAll('[data-trial]').forEach(node=>node.remove());header.querySelector('[data-illustration-button]')?.remove();root.dataset.illustrated=String(illustratedUiForScene(scenes[page].id).length>0);dock.remove();figure.replaceChildren();narrative.replaceChildren();narrative.hidden=true;dock.replaceChildren();stage.scrollTop=0;
+  figure.classList.remove('touched');delete figure.dataset.awake;
+  const src=artwork();
+  if(src){const img=make('img','comic-art'),loading=make('p','comic-artwork-error',t('status.loadingArt'));loading.setAttribute('role','status');img.alt=page===6?t(abodes[world].titleKey):page===4?t('zodiac.'+sign().id+'.name'):t('art.'+scenes[page].id);img.decoding='async';img.addEventListener('load',()=>{loading.remove();resize();});img.addEventListener('error',()=>{loading.textContent=t('status.artError');});img.src=src;figure.append(img,loading);}
+  if(scenes[page].id==='p08'){
+   const row=selected()??abodes[0];if(row){const image=make('img','comic-painting');image.src=row.image;image.alt=t(row.titleKey);figure.append(image);}
+  }
+  if(scenes[page].id==='p07'){
+   const inspectButton=button('comic-inspect',inspect?t('gallery.returnLabels'):t('gallery.inspect'),()=>{inspect=!inspect;render();});figure.append(inspectButton);
+  }
+  allLines=pageLines();renderLines();renderDock();syncNavigation();cancelAnimationFrame(placementFrame);updatePlacement();
+ }
+ let start=null;
+ const pointerDown=event=>{
+  if(!audioActivated&&event.target.closest('button')!==sound){audioActivated=true;void audio.play(page,{gesture:true});}
+  if(event.target.closest('button,input,select,textarea,.comic-dialogue'))return;
+  start={x:event.clientX,y:event.clientY,id:event.pointerId};
+ };
+ let audioActivated=false;
+ const pointerUp=event=>{
+  if(!start||start.id!==event.pointerId)return;
+  const dx=event.clientX-start.x,dy=event.clientY-start.y;start=null;
+  if(modal||busy||finishing||Math.abs(dx)<64||Math.abs(dx)<Math.abs(dy)*1.6)return;
+  if(scenes[page].id==='p07'){browseWorld(dx<0?1:-1);return;}
+  if(dx>0)backStep();else if(!next.hidden&&!next.disabled)void forward();
+ };
+ const pointerCancel=event=>{if(start?.id===event.pointerId)start=null;};
+ const keyboard=event=>{
+  if(event.target.closest('input,select,textarea,.comic-dialogue')||busy||finishing)return;
+  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+  event.preventDefault();
+  const delta=event.key==='ArrowLeft'?-1:1;
+  if(scenes[page].id==='p07'){browseWorld(delta);return;}
+  if(delta<0)backStep();else if(!next.hidden&&!next.disabled)void forward();
+ };
+ const hidden=()=>{if(document.visibilityState!=='visible'){audio.stop();}};
+ const scroll=()=>{hint.hidden=stage.scrollHeight<=stage.clientHeight+3||stage.scrollTop+stage.clientHeight>=stage.scrollHeight-5;};
+ const resize=()=>{cancelAnimationFrame(placementFrame);placementFrame=requestAnimationFrame(updatePlacement);};
+ root.addEventListener('pointerdown',pointerDown);root.addEventListener('pointerup',pointerUp);root.addEventListener('pointercancel',pointerCancel);root.addEventListener('keydown',keyboard);stage.addEventListener('scroll',scroll,{passive:true});document.addEventListener('visibilitychange',hidden);window.addEventListener('resize',resize);
+ const observer=new ResizeObserver(resize);observer.observe(stage);observer.observe(narrative);observer.observe(dock);
+ let observerPage;
+ 
+ render();void audio.play(page);void document.fonts?.ready.then(()=>{if(!disposed)resize();});
+ return {handleBack(){if(modal){closeDialogue();return true;}if(inspect){inspect=false;render();return true;}const focused=document.activeElement;if(root.contains(focused)&&focused.matches('input,textarea,select')){focused.blur();return true;}if(busy||finishing)return true;if(birthEditing){birthEditing=false;birthCandidates=[];searchVersion++;clearTimeout(searchTimer);render();return true;}if(replay){onClose();return true;}if(page>0)backStep();return true;},goTo:index=>{if(review)go(index);},getState:()=>({...state,page}),refreshLayout:resize,update(nextState){
+  if(finishing){finishing=false;status.textContent=t('status.actionError');}
+  const pinned=page===8&&nextState.page===8&&nextState.widgetDecision==='installed'&&state.widgetDecision!=='installed';
+  state={...state,...nextState};page=state.page;
+  if(pinned&&!busy&&!review){go(9);return;}
+  if(state.selectedAbodeId)world=Math.max(0,abodes.findIndex(a=>a.id===state.selectedAbodeId));render();
+ },dispose(){disposed=true;searchVersion++;clearTimeout(searchTimer);cancelAnimationFrame(placementFrame);observer.disconnect();observerPage?.disconnect();audio.dispose();closeDialogue();root.removeEventListener('pointerdown',pointerDown);root.removeEventListener('pointerup',pointerUp);root.removeEventListener('pointercancel',pointerCancel);root.removeEventListener('keydown',keyboard);stage.removeEventListener('scroll',scroll);document.removeEventListener('visibilitychange',hidden);window.removeEventListener('resize',resize);root.replaceChildren();}};
+}

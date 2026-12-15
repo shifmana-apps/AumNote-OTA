@@ -1,0 +1,146 @@
+[
+  {
+    "midi": 53,
+    "tune": 0,
+    "rr": 1,
+    "file": "53-1.mp3",
+    "bytes": 21549,
+    "sha256": "43daae658afce186ffac93b602e6cc7bf87332209500c920afb478042f4e48fe",
+    "source": "F3_01.wav"
+  },
+  {
+    "midi": 53,
+    "tune": 0,
+    "rr": 2,
+    "file": "53-2.mp3",
+    "bytes": 21549,
+    "sha256": "5a761d43e1f49ed23407e4f61304e011e02bade9a4692b67706be90753bbaae7",
+    "source": "F3_03.wav"
+  },
+  {
+    "midi": 60,
+    "tune": 25,
+    "rr": 1,
+    "file": "60-1.mp3",
+    "bytes": 21549,
+    "sha256": "b651b5823d2c4db3604b3559f86daa735131e7978dd08665f17af3f945794fb9",
+    "source": "1_01.wav"
+  },
+  {
+    "midi": 60,
+    "tune": 25,
+    "rr": 2,
+    "file": "60-2.mp3",
+    "bytes": 20397,
+    "sha256": "e58ef3549d6046a69cdd9da0c0caddda148483490f5b45ddbd71ec8baba7b6e2",
+    "source": "1_02.wav"
+  },
+  {
+    "midi": 63,
+    "tune": 5,
+    "rr": 1,
+    "file": "63-1.mp3",
+    "bytes": 17325,
+    "sha256": "5b5d60ae726961eee9cbf58896c2c2a56c43c4620d1cc87c96fe32afe7b06eee",
+    "source": "2_01.wav"
+  },
+  {
+    "midi": 63,
+    "tune": 5,
+    "rr": 2,
+    "file": "63-2.mp3",
+    "bytes": 12525,
+    "sha256": "91453825b2ad1cdae35614a0c046f811b8fb65464103690e6a6dacbd52fb92f0",
+    "source": "2_02.wav"
+  },
+  {
+    "midi": 64,
+    "tune": -40,
+    "rr": 1,
+    "file": "64-1.mp3",
+    "bytes": 21165,
+    "sha256": "84b7ffd2ce3b298a165a048b0230917b9c6d0454673e97bbf4e20cec90792581",
+    "source": "3_01.wav"
+  },
+  {
+    "midi": 64,
+    "tune": -40,
+    "rr": 2,
+    "file": "64-2.mp3",
+    "bytes": 18093,
+    "sha256": "ddb151c374f99694c702a4dacde15ce8525d531e5f66729f20cb051f8130f185",
+    "source": "3_02.wav"
+  },
+  {
+    "midi": 67,
+    "tune": 7,
+    "rr": 1,
+    "file": "67-1.mp3",
+    "bytes": 16173,
+    "sha256": "a1ffe0fac6d57c30116bb567246719a50bdeb868929b56974109b730c055e6bc",
+    "source": "4_01.wav"
+  },
+  {
+    "midi": 67,
+    "tune": 7,
+    "rr": 2,
+    "file": "67-2.mp3",
+    "bytes": 16173,
+    "sha256": "8c0fdb0b952016ee81a50d273fe732524da6054bc867802171a3f703c097b89d",
+    "source": "4_02.wav"
+  },
+  {
+    "midi": 68,
+    "tune": 17,
+    "rr": 1,
+    "file": "68-1.mp3",
+    "bytes": 16173,
+    "sha256": "7466d9554d58619847d59fc387a3fd50f36c1a9f7147054bbcb57f59b92c7c4b",
+    "source": "5_01.wav"
+  },
+  {
+    "midi": 68,
+    "tune": 17,
+    "rr": 2,
+    "file": "68-2.mp3",
+    "bytes": 16365,
+    "sha256": "7db7bf9292a6478978cd7df310a2ef4073b78eef1d8a3034d5bfa5d24e2bf366",
+    "source": "5_02.wav"
+  },
+  {
+    "midi": 72,
+    "tune": 22,
+    "rr": 1,
+    "file": "72-1.mp3",
+    "bytes": 16173,
+    "sha256": "0ac52eda4e9f90a53e4988c0c6eec56972193d3fab6fa452b1274ca16826f049",
+    "source": "6_01.wav"
+  },
+  {
+    "midi": 72,
+    "tune": 22,
+    "rr": 2,
+    "file": "72-2.mp3",
+    "bytes": 15405,
+    "sha256": "1c139f9cd7f21b693c86f4ca9d87f1a877d738753aa1f6f19d3d622aaddf3532",
+    "source": "6_02.wav"
+  },
+  {
+    "midi": 73,
+    "tune": -15,
+    "rr": 1,
+    "file": "73-1.mp3",
+    "bytes": 15597,
+    "sha256": "53b378b285fa2977f378f0f6b451938b72f692e7f766118c68fce4bad16b704e",
+    "source": "7_01.wav"
+  },
+  {
+    "midi": 73,
+    "tune": -15,
+    "rr": 2,
+    "file": "73-2.mp3",
+    "bytes": 16749,
+    "sha256": "b4d2aa62f0fd141b7e03f93568dd60d58c2df432c5a50a480c788766076855b6",
+    "source": "7_02.wav"
+  }
+]

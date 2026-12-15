@@ -1,0 +1,20 @@
+{
+  "version": "aumnote-real-sky-catalog-v5",
+  "catalogUrl": "/growth/real-sky/aumnote-real-sky-catalog-v5.json",
+  "starCount": 10000,
+  "selectionDependsOnTree": false,
+  "orderPolicy": "deterministic farthest-point coverage with restrained brightness bonus and fixed early mixed-visibility prefix",
+  "gapStarCount": 6,
+  "sourceV4Sha256": "dbb8d002f968964b159f7eb73e7d6ac5abdfc8e7ca00717edefb9718ed200ea5",
+  "catalogSha256": "51fdda414a382a496b53f885a8ae254e3be10f2345ae5fc4b35f72955ec2ed48",
+  "horizonFadeMaskUrl": "/growth/real-sky/aumnote-growth-horizon-fade-mask-v1.png",
+  "horizonFadeMaskSha256": "dee10df01d50d991b88e3cf9aa9075f6648c501ac39cc06ebcce9dc102d0a017",
+  "treeBlockerSha256": "8ed15cbb6a8b9ef75c01147839ffb4bd3ccda87ac27a72ca999eb946955c5c7c",
+  "treeInteractionSha256": "919c5d37923cec636514c16b967b195b149ee8272bfc44dcc431b2cf7f857d05",
+  "phase28664": {
+    "detachedBlockerArtifactRemoved": true,
+    "coordinatesChanged": false,
+    "orderChanged": false,
+    "changedTreeVisibilityCount": 10
+  }
+}

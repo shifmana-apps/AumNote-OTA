@@ -1,0 +1,14 @@
+export const CORE_EXIT_SCENE = 'p10';
+export const LAST_SCENE = 'p22';
+export const PUBLIC_ABODE_COUNT = 34;
+export function canOpenApplication(sceneId, state) {
+  const page = /^p(\d{2})$/.exec(sceneId)?.[1];
+  return Boolean(page && Number(page) >= 10 && Number(page) <= 22 &&
+    ['emotions', 'trustedChat'].includes(state?.startRoute));
+}
+export function resolveArtPath(scene, {zodiac, abodes, chosenAbodeId, zodiacId} = {}) {
+  if (scene.renderMode === 'zodiac-dialogue') return zodiac?.find(row => row.id === zodiacId)?.image ?? null;
+  if (scene.id === 'p07') return abodes?.find(row => row.id === chosenAbodeId)?.image ?? null;
+  if (scene.id === 'p08') return 'assets/shared/abode-response-wall.webp';
+  return scene.image;
+}
