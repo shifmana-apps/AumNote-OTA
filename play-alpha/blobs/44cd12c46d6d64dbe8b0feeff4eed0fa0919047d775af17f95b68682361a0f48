@@ -1,0 +1,1 @@
+import{r as o}from"./interaction-journal-DGMdEQSu.js";import{b5 as r,b6 as t,b7 as s}from"./touch-chat-session-C6h5oY7l.js";function i(){!r.current&&t();const[e]=o.useState(s.current);return e}export{i as u};
