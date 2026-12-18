@@ -1,0 +1,1 @@
+const n=new Set,a=new Map;function o(t,i){const e=Promise.resolve().then(i);return n.add(e),e.then(()=>a.delete(t),s=>a.set(t,s)).finally(()=>n.delete(e)),e}async function r(){for(;n.size;)await Promise.allSettled([...n]);if(a.size)throw new Error("Pending standalone drawing save failed")}export{r as a,o as t};
