@@ -1,0 +1,1 @@
+function r(o){const e=o.shared;return!o.done&&!!e?.incoming&&e.connectionActive!==!1&&e.state==="proposed"}function a(o,e,i){let s=0,c=0;for(const t of o){const n=t.shared;!n||n.ownerId!==e||n.connectionId!==i||n.connectionActive===!1||t.done||n.state!=="proposed"&&n.state!=="accepted"||(s++,r(t)&&c++)}return{open:s,replies:c}}export{a as c,r as n};
