@@ -1,0 +1,1 @@
+const a=new URL("/assets/zefira-wallpaper-v5-mask-CwK8wa04.png",import.meta.url).href,e=new URL("/assets/zefira-wallpaper-v5-paper-DapZlDEt.png",import.meta.url).href;export{e as W,a};
