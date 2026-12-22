@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/web-BZ-CcFtq.js","assets/interaction-journal-iyuqEVEv.js"])))=>i.map(i=>d[i]);
+import{_ as r}from"./capacitor-oi29LDHm.js";import{a as t}from"./interaction-journal-iyuqEVEv.js";const o=t("ScreenOrientation",{web:()=>r(()=>import("./web-BZ-CcFtq.js"),__vite__mapDeps([0,1])).then(e=>new e.ScreenOrientationWeb)});export{o as ScreenOrientation};
