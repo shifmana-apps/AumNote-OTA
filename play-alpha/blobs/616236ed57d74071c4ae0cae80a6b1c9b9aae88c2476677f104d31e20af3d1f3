@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/web-DAJTN8TV.js","assets/interaction-journal-iyuqEVEv.js"])))=>i.map(i=>d[i]);
+import{_ as r}from"./capacitor-CHNnhK9V.js";import{a as o}from"./interaction-journal-iyuqEVEv.js";const a=o("Share",{web:()=>r(()=>import("./web-DAJTN8TV.js"),__vite__mapDeps([0,1])).then(e=>new e.ShareWeb)});export{a as Share};
