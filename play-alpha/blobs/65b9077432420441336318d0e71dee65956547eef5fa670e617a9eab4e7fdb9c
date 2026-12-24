@@ -1,0 +1,1 @@
+const e=()=>({name:"",abode:"",preference:""});function n(){return{source:"prompt",topic:"General conversation",system:null,asc:null,mc:null,placements:[],aspects:[]}}export{e as b,n as c};
