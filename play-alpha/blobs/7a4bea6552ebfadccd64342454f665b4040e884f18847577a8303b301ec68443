@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "algorithm": "sha256-tree-v2",
+  "sourcePhase": "HIGHER_SELF_EYE.P10.2",
+  "sourceHash": "0be63daab1825637af572b0913824c9737cbb179c58293d29df5f88bb9588a5a",
+  "sourceFileCount": 2114,
+  "scope": [
+    "src",
+    "public",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "capacitor.config.ts",
+    "vite.config.ts",
+    "vite.capacitor.config.ts",
+    "index.html",
+    "capacitor.html",
+    "scripts/build-capacitor-spa.mjs",
+    "scripts/prune-runtime-real-sky-legacy.mjs",
+    "scripts/runtime-source-contract.mjs",
+    "scripts/patch-capacitor-systembars-safearea.mjs",
+    "scripts/validate-android-emitted-runtime-compat.mjs",
+    "scripts/validate-z11q-r7-android-runtime-compat.mjs",
+    "scripts/harden-capacitor-entry.mjs",
+    "scripts/validate-z11q-r7-boot-dom-readiness.mjs"
+  ],
+  "generatedAtUtc": "2026-12-25T14:28:46.131Z"
+}
