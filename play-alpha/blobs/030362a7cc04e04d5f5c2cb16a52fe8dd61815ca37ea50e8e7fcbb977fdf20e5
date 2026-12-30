@@ -1,0 +1,11 @@
+import{j as u}from"./touch-chat-session-C9QE5Q00.js";import{e as p}from"./interaction-journal-DfN8Dp_7.js";const d=/\b((?:https?:\/\/|www\.)[^\s<>"']+[^\s<>"'.,;:!?)\]}])/gi;function x(e){if(!e)return[];const o=[],n=new Set,s=new RegExp(d.source,"gi");let c;for(;(c=s.exec(e))!==null;){const t=c[1],r=t.startsWith("http")?t:`https://${t}`;n.has(r)||(n.add(r),o.push(r))}return o}function h(e){if(!p().openLinksDirectly){const n=p().language,s=n==="kk"?`Бұл сілтемені браузерде ашу керек пе?
+
+${e}`:n==="en"?`Open this link in your browser?
+
+${e}`:n==="es"?`¿Abrir este enlace en el navegador?
+
+${e}`:n==="pt-BR"?`Abrir este link no navegador?
+
+${e}`:`Открыть эту ссылку в браузере?
+
+${e}`;if(!confirm(s))return}try{window.open(e,"_blank","noopener,noreferrer")}catch{}}function k({text:e,className:o,linkClassName:n="underline decoration-dotted underline-offset-2 text-foreground/90 hover:text-foreground"}){if(!e)return null;const s=[],c=new RegExp(d.source,"gi");let t=0,r,g=0;for(;(r=c.exec(e))!==null;){r.index>t&&s.push(e.slice(t,r.index));const i=r[1],l=i.startsWith("http")?i:`https://${i}`;s.push(u.jsx("a",{href:l,onClick:a=>{a.preventDefault(),a.stopPropagation(),h(l)},className:n,children:i},`u-${g++}`)),t=r.index+i.length}return t<e.length&&s.push(e.slice(t)),u.jsx("span",{className:o,children:s})}export{k as L,x as e,h as o};
