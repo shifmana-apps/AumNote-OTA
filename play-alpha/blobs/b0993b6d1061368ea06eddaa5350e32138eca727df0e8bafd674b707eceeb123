@@ -1,0 +1,51 @@
+// Issued comic modules have immutable URLs. Enhance just the first page.
+const root = document.getElementById('comic');
+const letter = document.createElement('aside');
+letter.className = 'comic-founder';
+const catalog = new Map();
+function load(lang) {
+  if (!catalog.has(lang)) {
+    const file = ['ru','kk','en'].includes(lang) ? lang : 'ru';
+    catalog.set(lang, fetch('./locales/' + file + '.json').then(r => r.json()).catch(() => {
+      catalog.delete(lang);
+      return null;
+    }));
+  }
+  return catalog.get(lang);
+}
+window.addEventListener('message', e => {
+  if (e.source === window.parent && e.origin === location.origin &&
+      e.data?.channel === 'sefira-comic-v2' && e.data.kind === 'restore') {
+    void load(e.data.language || 'ru');
+  }
+});
+const resize = new ResizeObserver(() => {
+  const stage = letter.closest('.comic-stage');
+  if (!stage) return;
+  const wide = stage.clientWidth;
+  const spread = wide >= 540 && matchMedia('(orientation: landscape)').matches;
+  const height = stage.clientHeight;
+  const used = spread ? 12 : letter.offsetHeight + stage.querySelector('.comic-narrative').offsetHeight
+    + (stage.querySelector('.comic-dock')?.offsetHeight || 0) + 6;
+  const size = Math.min(spread ? wide * .43 : Math.min(680, wide - 16), Math.max(80, height - used));
+  stage.style.setProperty('--founder-plate', size + 'px');
+});
+async function place() {
+  resize.disconnect();
+  if (root.dataset.scene !== 'p01') { letter.remove(); return; }
+  const inner = root.querySelector('.comic-stage-inner');
+  const lang = document.documentElement.lang;
+  const t = await load(lang);
+  if (!t || !inner?.isConnected || root.dataset.scene !== 'p01' || lang !== document.documentElement.lang) return;
+  letter.replaceChildren();
+  for (const [tag,key] of [['h1','title'],['p','note'],['span','name']]) {
+    const node = document.createElement(tag);
+    node.textContent = t['founder.' + key];
+    letter.append(node);
+  }
+  inner.prepend(letter);
+  for (const el of [letter, inner.parentElement, inner.querySelector('.comic-narrative'), inner.querySelector('.comic-dock')]) {
+    if (el) resize.observe(el);
+  }
+}
+new MutationObserver(place).observe(root, {attributes:true,attributeFilter:['data-scene']});
